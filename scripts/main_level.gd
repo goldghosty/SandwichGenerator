@@ -68,6 +68,25 @@ func generate_topping_two()-> void:
 		
 		add_child(instance)
 		
+func generate_inner_bread()-> void:
+	if instanced_scenes_bread.is_empty():
+		return
+	if Global.base_bread == "Rye":
+		var instance = instanced_scenes_bread[0].instantiate()
+		instance.position = Vector2(300, 125)
+		print("copied")
+		add_child(instance)
+	elif Global.base_bread == "Wheat":
+		var instance = instanced_scenes_bread[1].instantiate()
+		instance.position = Vector2(300, 125)
+		print("copied")
+		add_child(instance)
+	elif Global.base_bread == "Sourdough":
+		var instance = instanced_scenes_bread[2].instantiate()
+		instance.position = Vector2(300, 125)
+		print("copied")
+		add_child(instance)
+		
 func generate_topping_three()-> void:
 	if instanced_scenes_toppings.is_empty():
 		return
@@ -78,6 +97,19 @@ func generate_topping_three()-> void:
 		#var random_x: float = randf_range(0, spawn_size.x)
 		#var random_y: float = randf_range(0, spawn_size.y)
 		instance.position = Vector2(300, 100)
+		
+		add_child(instance)
+		
+func generate_topping_four()-> void:
+	if instanced_scenes_toppings.is_empty():
+		return
+	for i in range(spawn_count_toppings):
+		var random_scene: PackedScene =instanced_scenes_toppings.pick_random()
+		
+		var instance: RigidBody2D = random_scene.instantiate()
+		#var random_x: float = randf_range(0, spawn_size.x)
+		#var random_y: float = randf_range(0, spawn_size.y)
+		instance.position = Vector2(300, 75)
 		
 		add_child(instance)
 
@@ -120,7 +152,9 @@ func generate_sandwich():
 	generate_main_filling()	
 	generate_topping_one()
 	generate_topping_two()
+	generate_inner_bread()
 	generate_topping_three()
+	generate_topping_four()
 	generate_top_bread()
 	generate_topper()
 	
