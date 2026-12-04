@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dsf6hh6gtc3jt" path="res://scenes/item_3.tscn" id="4_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://m6p0xoyswryj" path="res://scenes/sourdough.tscn" id="4_k5pu3"]
 [ext_resource type="PackedScene" uid="uid://bfb8y2p4dppoo" path="res://scenes/item_4.tscn" id="5_ctebd"]
+[ext_resource type="PackedScene" uid="uid://ccnml11p6a3mh" path="res://scenes/cheese.tscn" id="8_k5pu3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
 size = Vector2(652, 30)
@@ -14,7 +15,7 @@ size = Vector2(652, 30)
 [node name="MainLevel" type="Node2D" unique_id=1155052543]
 script = ExtResource("1_bw3m6")
 instanced_scenes_bread = Array[PackedScene]([ExtResource("2_6614m"), ExtResource("3_u2c82"), ExtResource("4_k5pu3")])
-instanced_scenes_toppings = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("4_4mnpp"), ExtResource("5_ctebd")])
+instanced_scenes_toppings = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("4_4mnpp"), ExtResource("5_ctebd"), ExtResource("8_k5pu3")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]
 anchor_mode = 0
