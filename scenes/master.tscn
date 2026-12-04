@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://d2md85vytnrrt"]
+
+[ext_resource type="Script" uid="uid://clo66s1le6y8t" path="res://scripts/terrain_generator.gd" id="1_rnotf"]
+[ext_resource type="Texture2D" uid="uid://udxr3llpj75r" path="res://sprites/test_tiles.png" id="2_h2qy3"]
+[ext_resource type="Script" uid="uid://cdf1n2hmvxq65" path="res://scripts/camera_2d.gd" id="3_q3f5g"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_s35ub"]
+noise_type = 3
+frequency = 0.1
+fractal_octaves = 4
+fractal_weighted_strength = 0.04
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8aqai"]
+texture = ExtResource("2_h2qy3")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_viqro"]
+sources/0 = SubResource("TileSetAtlasSource_8aqai")
+
+[node name="Master" type="Node2D" unique_id=99767184]
+
+[node name="TerrainGenerator" type="Node2D" parent="." unique_id=1239596329 node_paths=PackedStringArray("terrain")]
+script = ExtResource("1_rnotf")
+noise = SubResource("FastNoiseLite_s35ub")
+width = 81
+height = 45
+noise_scale = 1.0
+terrain = NodePath("../Terrain")
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=611384457]
+tile_set = SubResource("TileSet_viqro")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1753217573]
+anchor_mode = 0
+zoom = Vector2(0.5, 0.5)
+script = ExtResource("3_q3f5g")

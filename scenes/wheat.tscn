@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://boenrdd014e2t"]
+
+[ext_resource type="Texture2D" uid="uid://dhcwvl3gce2q4" path="res://sprites/wheat.png" id="1_ofiw5"]
+[ext_resource type="Script" uid="uid://baaj4ssj22jp7" path="res://scenes/wheat.gd" id="1_w6dv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(241, 33)
+
+[node name="Wheat" type="RigidBody2D" unique_id=441457714 groups=["Instanced"]]
+script = ExtResource("1_w6dv5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+texture = ExtResource("1_ofiw5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_bq6y6")

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cc24e1igjaa0m"]
+
+[ext_resource type="Script" uid="uid://cnqu4pexsfjvn" path="res://scripts/main_level.gd" id="1_bw3m6"]
+[ext_resource type="PackedScene" uid="uid://cv2kl7y866ym2" path="res://scenes/rye.tscn" id="2_6614m"]
+[ext_resource type="PackedScene" uid="uid://nai1rv4bhpis" path="res://scenes/item_2.tscn" id="3_5ymk8"]
+[ext_resource type="PackedScene" uid="uid://boenrdd014e2t" path="res://scenes/wheat.tscn" id="3_u2c82"]
+[ext_resource type="PackedScene" uid="uid://dsf6hh6gtc3jt" path="res://scenes/item_3.tscn" id="4_4mnpp"]
+[ext_resource type="PackedScene" uid="uid://m6p0xoyswryj" path="res://scenes/sourdough.tscn" id="4_k5pu3"]
+[ext_resource type="PackedScene" uid="uid://bfb8y2p4dppoo" path="res://scenes/item_4.tscn" id="5_ctebd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
+size = Vector2(652, 30)
+
+[node name="MainLevel" type="Node2D" unique_id=1155052543]
+script = ExtResource("1_bw3m6")
+instanced_scenes_bread = Array[PackedScene]([ExtResource("2_6614m"), ExtResource("3_u2c82"), ExtResource("4_k5pu3")])
+instanced_scenes_toppings = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("4_4mnpp"), ExtResource("5_ctebd")])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]
+anchor_mode = 0
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=362076607]
+position = Vector2(320, 192)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=110989652]
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1555114824]
+offset_top = 315.0
+offset_right = 639.0
+offset_bottom = 360.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=756967150]
+position = Vector2(316, 330)
+shape = SubResource("RectangleShape2D_6614m")
+
+[node name="Button" type="Button" parent="." unique_id=1316146889]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 30.0
+offset_top = 160.0
+offset_right = 163.0
+offset_bottom = 191.0
+grow_vertical = 2
+text = "MAKE SAMMICH
+"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

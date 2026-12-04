@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bfb8y2p4dppoo"]
+
+[ext_resource type="Texture2D" uid="uid://uupy7rt5y28f" path="res://sprites/UntitledArtwork5 (4).png" id="1_kgawi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(245, 16)
+
+[node name="Item4" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+texture = ExtResource("1_kgawi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(1.5, -8)
+shape = SubResource("RectangleShape2D_bq6y6")
