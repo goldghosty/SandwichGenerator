@@ -2,7 +2,10 @@ extends Node2D
 
 @export var instanced_scenes_bread: Array[PackedScene] = []
 @export var instanced_scenes_toppings: Array[PackedScene] = []
-@export var spawn_count: int = 1
+@export var instanced_topper: Array[PackedScene] = []
+@export var spawn_count_bread: int = 1
+@export var spawn_count_toppings: int = 2
+@export var spawn_count_topper: int = 1
 @export var spawn_size: Vector2 = Vector2(200,200)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,8 +19,8 @@ func _process(delta: float) -> void:
 func generate_bread()-> void:
 	if instanced_scenes_bread.is_empty():
 		return
-	for i in range(spawn_count):
-		var random_scene: PackedScene =instanced_scenes_bread.pick_random()
+	for i in range(spawn_count_bread):
+		var random_scene: PackedScene = instanced_scenes_bread.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
 		#var random_x: float = randf_range(0, spawn_size.x)
@@ -29,8 +32,8 @@ func generate_bread()-> void:
 func generate_main_filling()-> void:
 	if instanced_scenes_toppings.is_empty():
 		return
-	for i in range(spawn_count):
-		var random_scene: PackedScene =instanced_scenes_toppings.pick_random()
+	for i in range(spawn_count_toppings):
+		var random_scene: PackedScene = instanced_scenes_toppings.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
 		#var random_x: float = randf_range(0, spawn_size.x)
@@ -42,7 +45,7 @@ func generate_main_filling()-> void:
 func generate_topping_one()-> void:
 	if instanced_scenes_toppings.is_empty():
 		return
-	for i in range(spawn_count):
+	for i in range(spawn_count_toppings):
 		var random_scene: PackedScene =instanced_scenes_toppings.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
@@ -55,7 +58,7 @@ func generate_topping_one()-> void:
 func generate_topping_two()-> void:
 	if instanced_scenes_toppings.is_empty():
 		return
-	for i in range(spawn_count):
+	for i in range(spawn_count_toppings):
 		var random_scene: PackedScene =instanced_scenes_toppings.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
@@ -68,7 +71,7 @@ func generate_topping_two()-> void:
 func generate_topping_three()-> void:
 	if instanced_scenes_toppings.is_empty():
 		return
-	for i in range(spawn_count):
+	for i in range(spawn_count_toppings):
 		var random_scene: PackedScene =instanced_scenes_toppings.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
@@ -83,20 +86,34 @@ func generate_top_bread()-> void:
 		return
 	if Global.base_bread == "Rye":
 		var instance = instanced_scenes_bread[0].instantiate()
-		instance.position = Vector2(300, -100)
+		instance.position = Vector2(300, 50)
 		print("copied")
 		add_child(instance)
 	elif Global.base_bread == "Wheat":
 		var instance = instanced_scenes_bread[1].instantiate()
-		instance.position = Vector2(300, -100)
+		instance.position = Vector2(300, 50)
 		print("copied")
 		add_child(instance)
 	elif Global.base_bread == "Sourdough":
 		var instance = instanced_scenes_bread[2].instantiate()
-		instance.position = Vector2(300, -100)
+		instance.position = Vector2(300, 50)
 		print("copied")
 		add_child(instance)
 	
+func generate_topper()-> void:
+	if instanced_topper.is_empty():
+		return
+	for i in range(spawn_count_topper):
+		var random_scene: PackedScene =instanced_topper.pick_random()
+		
+		var instance: RigidBody2D = random_scene.instantiate()
+		#var random_x: float = randf_range(0, spawn_size.x)
+		#var random_y: float = randf_range(0, spawn_size.y)
+		instance.position = Vector2(300, -100)
+		
+		add_child(instance)
+
+
 
 func generate_sandwich():
 	generate_bread()
@@ -105,6 +122,8 @@ func generate_sandwich():
 	generate_topping_two()
 	generate_topping_three()
 	generate_top_bread()
+	generate_topper()
+	
 	
 
 

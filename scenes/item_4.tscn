@@ -6,6 +6,8 @@
 size = Vector2(245, 16)
 
 [node name="Item4" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
+z_index = 1
+lock_rotation = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
 texture = ExtResource("1_kgawi")

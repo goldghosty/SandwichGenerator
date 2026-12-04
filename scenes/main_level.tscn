@@ -8,6 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://m6p0xoyswryj" path="res://scenes/sourdough.tscn" id="4_k5pu3"]
 [ext_resource type="PackedScene" uid="uid://bfb8y2p4dppoo" path="res://scenes/item_4.tscn" id="5_ctebd"]
 [ext_resource type="PackedScene" uid="uid://ccnml11p6a3mh" path="res://scenes/cheese.tscn" id="8_k5pu3"]
+[ext_resource type="PackedScene" uid="uid://ddc714sh1bny3" path="res://scenes/olive_blue.tscn" id="9_ff0s2"]
+[ext_resource type="FontFile" uid="uid://lsvvw6nrh06p" path="res://pixelmix_bold.ttf" id="9_iqu8w"]
+[ext_resource type="PackedScene" uid="uid://dmsw2b5sajs8r" path="res://scenes/olive_red.tscn" id="10_uk2yf"]
+[ext_resource type="PackedScene" uid="uid://ngk011jw11tr" path="res://scenes/olive_yellow.tscn" id="11_ondrs"]
+[ext_resource type="PackedScene" uid="uid://c4yf2x6voex3k" path="res://scenes/pickle_blue.tscn" id="12_0e4v7"]
+[ext_resource type="PackedScene" uid="uid://b5bo4jx4mptm0" path="res://scenes/pickle_red.tscn" id="13_6nivd"]
+[ext_resource type="PackedScene" uid="uid://dmgsc3d5eha8t" path="res://scenes/pickle_yellow.tscn" id="14_al56o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
 size = Vector2(652, 30)
@@ -16,6 +23,7 @@ size = Vector2(652, 30)
 script = ExtResource("1_bw3m6")
 instanced_scenes_bread = Array[PackedScene]([ExtResource("2_6614m"), ExtResource("3_u2c82"), ExtResource("4_k5pu3")])
 instanced_scenes_toppings = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("4_4mnpp"), ExtResource("5_ctebd"), ExtResource("8_k5pu3")])
+instanced_topper = Array[PackedScene]([ExtResource("9_ff0s2"), ExtResource("10_uk2yf"), ExtResource("11_ondrs"), ExtResource("12_0e4v7"), ExtResource("13_6nivd"), ExtResource("14_al56o")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]
 anchor_mode = 0
@@ -38,12 +46,14 @@ shape = SubResource("RectangleShape2D_6614m")
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 30.0
-offset_top = 160.0
-offset_right = 163.0
-offset_bottom = 191.0
+offset_left = 22.0
+offset_top = 29.0
+offset_right = 182.0
+offset_bottom = 60.0
 grow_vertical = 2
-text = "MAKE SAMMICH
+theme_override_fonts/font = ExtResource("9_iqu8w")
+theme_override_font_sizes/font_size = 16
+text = "MAKE SANDWICH
 "
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
