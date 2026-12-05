@@ -1,4 +1,7 @@
 extends Node2D
+@onready var base_list: Label = $BaseList
+
+@onready var extras_list: Label = $ExtrasList
 
 @export var instanced_scenes_bread: Array[PackedScene] = []
 @export var instanced_scenes_toppings: Array[PackedScene] = []
@@ -9,12 +12,16 @@ extends Node2D
 @export var spawn_size: Vector2 = Vector2(200,200)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	generate_sandwich()
+	#generate_sandwich()
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	base_list.text = Global.base_bread + "\n" + Global.main_filling 
+	for text in Global.toppings_list:
+		extras_list.text = "\n".join(Global.toppings_list)
+		
 
 func generate_bread()-> void:
 	if instanced_scenes_bread.is_empty():
@@ -163,4 +170,5 @@ func generate_sandwich():
 
 func _on_button_pressed() -> void:
 	get_tree().call_group("Instanced", "queue_free")
+	Global.toppings_list.clear()
 	generate_sandwich()

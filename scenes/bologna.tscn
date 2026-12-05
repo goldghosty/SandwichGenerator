@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://nai1rv4bhpis"]
 
 [ext_resource type="Texture2D" uid="uid://dy0flqh2vc7op" path="res://sprites/UntitledArtwork5 (2).png" id="1_1mqq5"]
+[ext_resource type="Script" uid="uid://bvv12qmpdfab7" path="res://scenes/bologna.gd" id="1_t2cin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
 size = Vector2(241, 16)
 
-[node name="Item2" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
+[node name="Bologna" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
 lock_rotation = true
+script = ExtResource("1_t2cin")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
 texture = ExtResource("1_1mqq5")
