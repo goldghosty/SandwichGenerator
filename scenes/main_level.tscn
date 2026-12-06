@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cv2kl7y866ym2" path="res://scenes/rye.tscn" id="2_6614m"]
 [ext_resource type="PackedScene" uid="uid://nai1rv4bhpis" path="res://scenes/bologna.tscn" id="3_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://boenrdd014e2t" path="res://scenes/wheat.tscn" id="3_u2c82"]
-[ext_resource type="PackedScene" uid="uid://dsf6hh6gtc3jt" path="res://scenes/item_3.tscn" id="4_4mnpp"]
+[ext_resource type="PackedScene" uid="uid://dsf6hh6gtc3jt" path="res://scenes/tomatoes.tscn" id="4_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://m6p0xoyswryj" path="res://scenes/sourdough.tscn" id="4_k5pu3"]
 [ext_resource type="PackedScene" uid="uid://bfb8y2p4dppoo" path="res://scenes/iceberg.tscn" id="5_ctebd"]
 [ext_resource type="PackedScene" uid="uid://ccnml11p6a3mh" path="res://scenes/cheese.tscn" id="8_k5pu3"]
@@ -32,11 +32,13 @@ anchor_mode = 0
 position = Vector2(320, 192)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=110989652]
+position = Vector2(0, 4)
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1555114824]
 offset_top = 315.0
 offset_right = 639.0
 offset_bottom = 360.0
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=756967150]
 position = Vector2(316, 330)
