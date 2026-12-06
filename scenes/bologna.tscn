@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://nai1rv4bhpis"]
 
-[ext_resource type="Texture2D" uid="uid://dy0flqh2vc7op" path="res://sprites/UntitledArtwork5 (2).png" id="1_1mqq5"]
 [ext_resource type="Script" uid="uid://bvv12qmpdfab7" path="res://scenes/bologna.gd" id="1_t2cin"]
+[ext_resource type="Texture2D" uid="uid://du8tpn4yt47jl" path="res://sprites/rolastbeef.png" id="2_gf3iy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
-size = Vector2(241, 16)
+size = Vector2(490, 34)
 
 [node name="Bologna" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
 lock_rotation = true
 script = ExtResource("1_t2cin")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
-texture = ExtResource("1_1mqq5")
+texture = ExtResource("2_gf3iy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
-position = Vector2(0.5, 0)
+position = Vector2(-8, 9)
 shape = SubResource("RectangleShape2D_bq6y6")
