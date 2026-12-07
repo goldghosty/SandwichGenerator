@@ -77,7 +77,7 @@ func generate_cheese()-> void:
 func generate_veggies()-> void:
 	if instanced_scenes_veggies.is_empty():
 		return
-	var random_veggie_count = randf_range(0, 3)
+	var random_veggie_count = randf_range(0, 2)
 	for i in random_veggie_count:
 		var random_scene: PackedScene =instanced_scenes_veggies.pick_random()
 		
@@ -119,13 +119,13 @@ func generate_sandwich():
 	generate_base_lettuce()
 	ingredient_timer.start()
 	await ingredient_timer.timeout
+	generate_veggies()
+	ingredient_timer.start()
+	await ingredient_timer.timeout
 	generate_protein()
 	ingredient_timer.start()
 	await ingredient_timer.timeout
 	generate_cheese()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_veggies()
 	ingredient_timer.start()
 	await ingredient_timer.timeout
 	generate_upper_bread()

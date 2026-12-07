@@ -45,10 +45,10 @@ shape = SubResource("RectangleShape2D_6614m")
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 22.0
-offset_top = 29.0
-offset_right = 182.0
-offset_bottom = 60.0
+offset_left = 623.0
+offset_top = 19.0
+offset_right = 795.0
+offset_bottom = 50.0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("9_iqu8w")
 theme_override_font_sizes/font_size = 16
@@ -69,7 +69,7 @@ offset_right = 888.0
 offset_bottom = 329.0
 
 [node name="IngredientTimer" type="Timer" parent="." unique_id=1713385279]
-wait_time = 0.687
+wait_time = 0.686
 one_shot = true
 
 [node name="Marker2D2" type="Marker2D" parent="." unique_id=998528471]
