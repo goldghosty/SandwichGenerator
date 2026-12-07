@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfb8y2p4dppoo"]
 
-[ext_resource type="Script" uid="uid://bk6g1kaw6xb4p" path="res://scenes/iceberg.gd" id="1_l0ar6"]
+[ext_resource type="Script" uid="uid://bk6g1kaw6xb4p" path="res://scripts/iceberg.gd" id="1_l0ar6"]
 [ext_resource type="Texture2D" uid="uid://cf8m7ho2l68pw" path="res://sprites/romaine.png" id="2_l0ar6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
@@ -11,8 +11,10 @@ lock_rotation = true
 script = ExtResource("1_l0ar6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_l0ar6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
 position = Vector2(-4, 12.5)
+scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_bq6y6")

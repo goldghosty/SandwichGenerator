@@ -2,22 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cnqu4pexsfjvn" path="res://scripts/main_level.gd" id="1_bw3m6"]
 [ext_resource type="PackedScene" uid="uid://cv2kl7y866ym2" path="res://scenes/rye.tscn" id="2_6614m"]
-[ext_resource type="PackedScene" uid="uid://nai1rv4bhpis" path="res://scenes/bologna.tscn" id="3_5ymk8"]
+[ext_resource type="PackedScene" uid="uid://nai1rv4bhpis" path="res://scenes/roastbeef.tscn" id="3_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://boenrdd014e2t" path="res://scenes/wheat.tscn" id="3_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dsf6hh6gtc3jt" path="res://scenes/tomatoes.tscn" id="4_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://m6p0xoyswryj" path="res://scenes/sourdough.tscn" id="4_k5pu3"]
 [ext_resource type="PackedScene" uid="uid://bfb8y2p4dppoo" path="res://scenes/iceberg.tscn" id="5_ctebd"]
 [ext_resource type="PackedScene" uid="uid://ccnml11p6a3mh" path="res://scenes/swiss_cheese.tscn" id="8_k5pu3"]
-[ext_resource type="PackedScene" uid="uid://ddc714sh1bny3" path="res://scenes/olive_blue.tscn" id="9_ff0s2"]
 [ext_resource type="FontFile" uid="uid://lsvvw6nrh06p" path="res://pixelmix_bold.ttf" id="9_iqu8w"]
-[ext_resource type="PackedScene" uid="uid://dmsw2b5sajs8r" path="res://scenes/olive_red.tscn" id="10_uk2yf"]
-[ext_resource type="PackedScene" uid="uid://ngk011jw11tr" path="res://scenes/olive_yellow.tscn" id="11_ondrs"]
 [ext_resource type="PackedScene" uid="uid://c4yf2x6voex3k" path="res://scenes/pickle_blue.tscn" id="12_0e4v7"]
-[ext_resource type="PackedScene" uid="uid://b5bo4jx4mptm0" path="res://scenes/pickle_red.tscn" id="13_6nivd"]
-[ext_resource type="PackedScene" uid="uid://dmgsc3d5eha8t" path="res://scenes/pickle_yellow.tscn" id="14_al56o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
-size = Vector2(652, 30)
+size = Vector2(1289, 30)
 
 [node name="MainLevel" type="Node2D" unique_id=1155052543]
 script = ExtResource("1_bw3m6")
@@ -26,7 +21,7 @@ instanced_scenes_protein = Array[PackedScene]([ExtResource("3_5ymk8")])
 instanced_scenes_lettuce = Array[PackedScene]([ExtResource("5_ctebd")])
 instanced_scenes_veggies = Array[PackedScene]([ExtResource("4_4mnpp")])
 instanced_scenes_cheeses = Array[PackedScene]([ExtResource("8_k5pu3")])
-instanced_topper = Array[PackedScene]([ExtResource("9_ff0s2"), ExtResource("10_uk2yf"), ExtResource("11_ondrs"), ExtResource("12_0e4v7"), ExtResource("13_6nivd"), ExtResource("14_al56o")])
+instanced_topper = Array[PackedScene]([ExtResource("12_0e4v7")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]
 anchor_mode = 0
@@ -39,12 +34,11 @@ position = Vector2(0, 320)
 
 [node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=1555114824]
 offset_top = 315.0
-offset_right = 639.0
-offset_bottom = 360.0
-metadata/_edit_use_anchors_ = true
+offset_right = 1278.0
+offset_bottom = 365.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=756967150]
-position = Vector2(316, 330)
+position = Vector2(634.5, 330)
 shape = SubResource("RectangleShape2D_6614m")
 
 [node name="Button" type="Button" parent="." unique_id=1316146889]
@@ -73,5 +67,12 @@ offset_left = 724.0
 offset_top = 191.0
 offset_right = 888.0
 offset_bottom = 329.0
+
+[node name="IngredientTimer" type="Timer" parent="." unique_id=1713385279]
+wait_time = 0.687
+one_shot = true
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=998528471]
+position = Vector2(225, 634)
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

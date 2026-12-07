@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://boenrdd014e2t"]
 
-[ext_resource type="Script" uid="uid://baaj4ssj22jp7" path="res://scenes/wheat.gd" id="1_w6dv5"]
+[ext_resource type="Script" uid="uid://baaj4ssj22jp7" path="res://scripts/wheat.gd" id="1_w6dv5"]
 [ext_resource type="Texture2D" uid="uid://ci1svxw4gem8y" path="res://sprites/wheat_new.png" id="2_w6dv5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qxbf"]
@@ -11,8 +11,10 @@ lock_rotation = true
 script = ExtResource("1_w6dv5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_w6dv5")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=476904183]
 position = Vector2(22, 19.75)
+scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_6qxbf")

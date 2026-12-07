@@ -11,8 +11,10 @@ lock_rotation = true
 script = ExtResource("1_bq6y6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_xi354")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
 position = Vector2(22.5, 21)
+scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_bq6y6")

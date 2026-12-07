@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dsf6hh6gtc3jt"]
 
-[ext_resource type="Script" uid="uid://bpjwftjxx1nqq" path="res://scenes/tomatoes.gd" id="1_5egsb"]
+[ext_resource type="Script" uid="uid://bpjwftjxx1nqq" path="res://scripts/tomatoes.gd" id="1_5egsb"]
 [ext_resource type="Texture2D" uid="uid://g1nhq7mx3uc7" path="res://sprites/Beets.png" id="2_5egsb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
@@ -11,8 +11,10 @@ lock_rotation = true
 script = ExtResource("1_5egsb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_5egsb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
 position = Vector2(6.5, 1.5)
+scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_bq6y6")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccnml11p6a3mh"]
 
-[ext_resource type="Script" uid="uid://csduh2wlqscur" path="res://scenes/cheese.gd" id="1_gv6i6"]
+[ext_resource type="Script" uid="uid://csduh2wlqscur" path="res://scripts/swiss-cheese.gd" id="1_gv6i6"]
 [ext_resource type="Texture2D" uid="uid://dcb3el57kwnes" path="res://sprites/swiss.png" id="2_gv6i6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
@@ -11,8 +11,10 @@ lock_rotation = true
 script = ExtResource("1_gv6i6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_gv6i6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
 position = Vector2(-1, 5)
+scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_bq6y6")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://m6p0xoyswryj"]
 
-[ext_resource type="Script" uid="uid://j1cujjrbifs3" path="res://scenes/sourdough.gd" id="1_wegin"]
+[ext_resource type="Script" uid="uid://j1cujjrbifs3" path="res://scripts/sourdough.gd" id="1_wegin"]
 [ext_resource type="Texture2D" uid="uid://bcaajpa8nk4as" path="res://sprites/sourdough_mew.png" id="2_wegin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ucih"]
@@ -11,8 +11,10 @@ lock_rotation = true
 script = ExtResource("1_wegin")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_wegin")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1970509378]
 position = Vector2(22, 20.25)
+scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_6ucih")
