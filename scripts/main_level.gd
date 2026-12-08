@@ -12,11 +12,12 @@ extends Node2D
 @export var instanced_scenes_sauce: Array[PackedScene] = []
 @export var instanced_topper: Array[PackedScene] = []
 @export var spawn_count_bread: int = 1
+@export var spawn_count_sauce: int = 1
 @export var spawn_count_toppings: int = 1
 @export var spawn_count_topper: int = 1
 @export var spawn_size: Vector2 = Vector2(200,200)
 
-var height_offset: float = 50
+var height_offset: float = 100
 
 func _ready() -> void:
 	pass
@@ -37,7 +38,16 @@ func generate_bread()-> void:
 		instance.position = Vector2(300, -50)
 		add_child(instance)
 		await instance.ready
+
+func generate_base_sauce()-> void:
+	if instanced_scenes_sauce.is_empty():
+		return
+	for i in range(spawn_count_sauce):
+		var random_scene: PackedScene = instanced_scenes_sauce.pick_random()
 		
+		var instance: RigidBody2D = random_scene.instantiate()
+		instance.position = Vector2(300, -50)
+		add_child(instance)		
 
 func generate_base_lettuce()-> void:
 	if instanced_scenes_lettuce.is_empty():
@@ -116,6 +126,9 @@ func generate_sandwich():
 	generate_bread()
 	ingredient_timer.start()
 	await ingredient_timer.timeout
+	generate_base_sauce()
+	ingredient_timer.start()
+	await ingredient_timer.timeout
 	generate_base_lettuce()
 	ingredient_timer.start()
 	await ingredient_timer.timeout
@@ -129,6 +142,9 @@ func generate_sandwich():
 	ingredient_timer.start()
 	await ingredient_timer.timeout
 	generate_upper_bread()
+	ingredient_timer.start()
+	await ingredient_timer.timeout
+	generate_base_sauce()
 	ingredient_timer.start()
 	await ingredient_timer.timeout
 	generate_base_lettuce()

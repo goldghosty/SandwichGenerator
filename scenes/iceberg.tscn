@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfb8y2p4dppoo"]
 
 [ext_resource type="Script" uid="uid://bk6g1kaw6xb4p" path="res://scripts/iceberg.gd" id="1_l0ar6"]
-[ext_resource type="Texture2D" uid="uid://cf8m7ho2l68pw" path="res://sprites/romaine.png" id="2_l0ar6"]
+[ext_resource type="Texture2D" uid="uid://ba1j6fy8bl7fh" path="res://sprites/iceberg_letuce.png" id="2_l0ar6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
 size = Vector2(521, 41)
