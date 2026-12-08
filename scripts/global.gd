@@ -1,9 +1,11 @@
 extends Node
 
 var base_bread: String = ""
+var base_green: String = ""
 
 var toppings_list : Array[String] = []
 var sandwich_y_position: float = 300
+var sandwich_active = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cs3ks3cmk22pq"]
+
+[ext_resource type="Script" uid="uid://c2l7sk8h4n1bl" path="res://scenes/pickles.gd" id="1_dd86o"]
+[ext_resource type="Texture2D" uid="uid://lq835rp71y22" path="res://sprites/pickles.png" id="2_r53sm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(459, 20)
+
+[node name="Pickles" type="RigidBody2D" unique_id=623993831 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_dd86o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_r53sm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(6.5, 10.5)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

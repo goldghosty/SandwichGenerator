@@ -3,11 +3,12 @@ extends Node2D
 
 @onready var extras_list: Label = $ExtrasList
 @onready var ingredient_timer: Timer = $IngredientTimer
+@onready var wait: Label = $Wait
 
 @export var instanced_scenes_bread: Array[PackedScene] = []
 @export var instanced_scenes_protein: Array[PackedScene] = []
 @export var instanced_scenes_lettuce: Array[PackedScene] = []
-@export var instanced_scenes_veggies: Array[PackedScene] = []
+@export var instanced_scenes_extras: Array[PackedScene] = []
 @export var instanced_scenes_cheeses: Array[PackedScene] = []
 @export var instanced_scenes_sauce: Array[PackedScene] = []
 @export var instanced_topper: Array[PackedScene] = []
@@ -26,6 +27,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 		base_list.text = "Ingredients:\n"
 		extras_list.text = "\n".join(Global.toppings_list)
+		if Global.sandwich_active == false:
+			wait.text = "READY TO MAKE"
+		elif Global.sandwich_active == true:
+			wait.text = "SANDWICH IN PROCESS"
 
 
 func generate_bread()-> void:
@@ -47,23 +52,35 @@ func generate_base_sauce()-> void:
 		
 		var instance: RigidBody2D = random_scene.instantiate()
 		instance.position = Vector2(300, -50)
-		add_child(instance)		
-
+		add_child(instance)	
+		
 func generate_base_lettuce()-> void:
 	if instanced_scenes_lettuce.is_empty():
 		return
-	for i in range(spawn_count_toppings):
+	for i in range(spawn_count_bread):
 		var random_scene: PackedScene = instanced_scenes_lettuce.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
 		instance.position = Vector2(300, -50)
+		add_child(instance)			
+
+func generate_top_lettuce()-> void:
+	if instanced_scenes_lettuce.is_empty():
+		return
+	if Global.base_green == "Iceberg":
+		var instance = instanced_scenes_lettuce[0].instantiate()
+		instance.position = Vector2(300, -50)
+		add_child(instance)
+	elif Global.base_green == "Romaine":
+		var instance = instanced_scenes_lettuce[1].instantiate()
+		instance.position = Vector2(300,-50)
 		add_child(instance)
 		
 
 func generate_protein()-> void:
 	if instanced_scenes_protein.is_empty():
 		return
-	var random_protein_count = randf_range(0, 2)
+	var random_protein_count = randi_range(0, 2)
 	for i in random_protein_count:
 		var random_scene: PackedScene =instanced_scenes_protein.pick_random()
 		
@@ -75,7 +92,7 @@ func generate_protein()-> void:
 func generate_cheese()-> void:
 	if instanced_scenes_cheeses.is_empty():
 		return
-	var random_cheese_count = randf_range(0, 2)
+	var random_cheese_count = randi_range(0, 2)
 	for i in random_cheese_count:
 		var random_scene: PackedScene =instanced_scenes_cheeses.pick_random()
 		
@@ -84,12 +101,12 @@ func generate_cheese()-> void:
 		add_child(instance)
 		
 		
-func generate_veggies()-> void:
-	if instanced_scenes_veggies.is_empty():
+func generate_extras()-> void:
+	if instanced_scenes_extras.is_empty():
 		return
-	var random_veggie_count = randf_range(0, 2)
+	var random_veggie_count = randi_range(0, 3)
 	for i in random_veggie_count:
-		var random_scene: PackedScene =instanced_scenes_veggies.pick_random()
+		var random_scene: PackedScene =instanced_scenes_extras.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
 		instance.position = Vector2(300, -50 - (i * height_offset))
@@ -123,51 +140,59 @@ func generate_topper()-> void:
 		add_child(instance)
 
 func generate_sandwich():
-	generate_bread()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_base_sauce()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_base_lettuce()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_veggies()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_protein()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_cheese()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_upper_bread()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_base_sauce()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_base_lettuce()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_protein()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_cheese()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_veggies()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_upper_bread()
-	ingredient_timer.start()
-	await ingredient_timer.timeout
-	generate_topper()
+	if Global.sandwich_active == false:
+		Global.sandwich_active = true
+		generate_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_sauce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_protein()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_upper_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_sauce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_top_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_protein()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_upper_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_topper()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		Global.sandwich_active = false
 	
 	
 
 
 func _on_button_pressed() -> void:
-	get_tree().call_group("Instanced", "queue_free")
-	Global.toppings_list.clear()
-	generate_sandwich()
+	if Global.sandwich_active == false:
+		get_tree().call_group("Instanced", "queue_free")
+		Global.toppings_list.clear()
+		generate_sandwich()
+	if Global.sandwich_active == true:
+		return

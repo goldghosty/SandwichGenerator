@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g1nhq7mx3uc7"
-path="res://.godot/imported/Beets.png-bc5ce434927f0f60d5ca908bedd79fd8.ctex"
+uid="uid://lq835rp71y22"
+path="res://.godot/imported/pickles.png-3b016997d3e4c0ddbdd63457c4b280d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Beets.png"
-dest_files=["res://.godot/imported/Beets.png-bc5ce434927f0f60d5ca908bedd79fd8.ctex"]
+source_file="res://sprites/pickles.png"
+dest_files=["res://.godot/imported/pickles.png-3b016997d3e4c0ddbdd63457c4b280d2.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch7c301inrke2"]
 
-[ext_resource type="Script" uid="uid://lfqcpneorryr" path="res://scenes/mustard.gd" id="1_qj5yh"]
+[ext_resource type="Script" uid="uid://lfqcpneorryr" path="res://scripts/mustard.gd" id="1_qj5yh"]
 [ext_resource type="Texture2D" uid="uid://dgh4h1f1cj10" path="res://sprites/mustard.png" id="2_qj5yh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
@@ -8,6 +8,7 @@ size = Vector2(496, 30.666668)
 
 [node name="Mustard" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
 lock_rotation = true
+linear_damp = 1.0
 script = ExtResource("1_qj5yh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]

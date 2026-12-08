@@ -8,6 +8,7 @@ size = Vector2(513, 39.5)
 
 [node name="Sourdough" type="RigidBody2D" unique_id=441457714 groups=["Instanced"]]
 lock_rotation = true
+linear_damp = 1.0
 script = ExtResource("1_wegin")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bixx2t8eyllhf"]
 
-[ext_resource type="Script" uid="uid://5f867yosrkj7" path="res://scenes/fried_egg.gd" id="1_riln0"]
+[ext_resource type="Script" uid="uid://5f867yosrkj7" path="res://scripts/fried_egg.gd" id="1_riln0"]
 [ext_resource type="Texture2D" uid="uid://6f1mgmj88pw8" path="res://sprites/fried_egg.png" id="2_r3ndj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
@@ -8,6 +8,7 @@ size = Vector2(490, 25)
 
 [node name="FriedEgg" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
 lock_rotation = true
+linear_damp = 1.0
 script = ExtResource("1_riln0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]

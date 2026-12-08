@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://yntnlq6h7j0k"]
+
+[ext_resource type="Script" uid="uid://brwm3r50s4lo4" path="res://scenes/french_fries.gd" id="1_niohe"]
+[ext_resource type="Texture2D" uid="uid://c2nh14uk7duk3" path="res://sprites/fries.png" id="2_1e4lm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(492.83334, 21.166668)
+
+[node name="FrenchFries" type="RigidBody2D" unique_id=623993831 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_niohe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+position = Vector2(-13, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_1e4lm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-6.18751, 4.9375)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

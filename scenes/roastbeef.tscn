@@ -8,6 +8,7 @@ size = Vector2(490, 34)
 
 [node name="RoastBeef" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
 lock_rotation = true
+linear_damp = 1.0
 script = ExtResource("1_t2cin")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
