@@ -1,5 +1,8 @@
 extends Node2D
 @onready var base_list: Label = $BaseList
+@onready var platform: AnimatableBody2D = $Platform
+@onready var serve: Button = $Serve
+
 
 @onready var extras_list: Label = $ExtrasList
 @onready var ingredient_timer: Timer = $IngredientTimer
@@ -25,12 +28,20 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-		base_list.text = "Ingredients:\n"
-		extras_list.text = "\n".join(Global.toppings_list)
-		if Global.sandwich_active == false:
-			wait.text = "READY TO MAKE"
-		elif Global.sandwich_active == true:
-			wait.text = "SANDWICH IN PROCESS"
+	if Global.sandwich_exists == true:
+		serve.show()
+	if Global.sandwich_exists == false:
+		serve.hide()
+	base_list.text = "Ingredients:\n"
+	extras_list.text = "\n".join(Global.toppings_list)
+	
+	if Global.sandwich_active == false and Global.serving == false:
+		wait.text = "READY TO MAKE"
+	if Global.sandwich_active == true and Global.serving == false:
+		wait.text = "SANDWICH IN PROCESS"
+	if Global.sandwich_active == true and Global.serving == true:
+		wait.text = "SERVING SANDWICH"
+		
 
 
 func generate_bread()-> void:
@@ -80,7 +91,7 @@ func generate_top_lettuce()-> void:
 func generate_protein()-> void:
 	if instanced_scenes_protein.is_empty():
 		return
-	var random_protein_count = randi_range(0, 2)
+	var random_protein_count = randi_range(1, 2)
 	for i in random_protein_count:
 		var random_scene: PackedScene =instanced_scenes_protein.pick_random()
 		
@@ -92,7 +103,7 @@ func generate_protein()-> void:
 func generate_cheese()-> void:
 	if instanced_scenes_cheeses.is_empty():
 		return
-	var random_cheese_count = randi_range(0, 2)
+	var random_cheese_count = randi_range(1, 2)
 	for i in random_cheese_count:
 		var random_scene: PackedScene =instanced_scenes_cheeses.pick_random()
 		
@@ -104,7 +115,7 @@ func generate_cheese()-> void:
 func generate_extras()-> void:
 	if instanced_scenes_extras.is_empty():
 		return
-	var random_veggie_count = randi_range(0, 3)
+	var random_veggie_count = randi_range(1, 3)
 	for i in random_veggie_count:
 		var random_scene: PackedScene =instanced_scenes_extras.pick_random()
 		
@@ -184,15 +195,34 @@ func generate_sandwich():
 		generate_topper()
 		ingredient_timer.start()
 		await ingredient_timer.timeout
-		Global.sandwich_active = false
+		Global.sandwich_exists = true
 	
 	
 
 
 func _on_button_pressed() -> void:
-	if Global.sandwich_active == false:
-		get_tree().call_group("Instanced", "queue_free")
+	if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
+		generate_sandwich()
+	if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
 		Global.toppings_list.clear()
 		generate_sandwich()
 	if Global.sandwich_active == true:
 		return
+
+
+func _on_serve_pressed() -> void:
+	if Global.sandwich_exists == true:
+		Global.serving = true
+		print (Global.serving)
+		var tween_remove = create_tween()
+		tween_remove.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		tween_remove.tween_property(platform, "position:x", -600, 3.0)
+		await tween_remove.finished
+		get_tree().call_group("Instanced", "queue_free")
+		Global.toppings_list.clear()
+		Global.sandwich_active = false
+		Global.sandwich_exists = false
+		var tween_return = create_tween()
+		tween_return.tween_property(platform, "position:x",0, 3.0)
+		await tween_return.finished
+		Global.serving = false

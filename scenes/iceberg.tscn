@@ -12,6 +12,7 @@ linear_damp = 1.0
 script = ExtResource("1_l0ar6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+position = Vector2(-8, 0)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_l0ar6")
 
