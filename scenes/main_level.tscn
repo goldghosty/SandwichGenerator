@@ -111,6 +111,7 @@ offset_left = 787.0
 offset_top = 552.0
 offset_right = 1134.0
 offset_bottom = 610.0
+theme_override_fonts/font = ExtResource("9_iqu8w")
 
 [node name="Serve" type="Button" parent="." unique_id=791029023]
 offset_left = 1037.0

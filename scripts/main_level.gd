@@ -21,9 +21,7 @@ extends Node2D
 @export var instanced_topper: Array[PackedScene] = []
 @export var spawn_count_bread: int = 1
 @export var spawn_count_sauce: int = 1
-@export var spawn_count_toppings: int = 1
 @export var spawn_count_topper: int = 1
-@export var spawn_size: Vector2 = Vector2(200,200)
 @export var button_group: ButtonGroup
 
 var height_offset: float = 100
@@ -147,8 +145,8 @@ func generate_cheese()-> void:
 func generate_extras()-> void:
 	if instanced_scenes_extras.is_empty():
 		return
-	var random_veggie_count = randi_range(1, 2)
-	for i in random_veggie_count:
+	var random_extras_count = randi_range(1, 2)
+	for i in random_extras_count:
 		var random_scene: PackedScene =instanced_scenes_extras.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
