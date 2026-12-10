@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b7kodd3fl2lk5"]
 
+[ext_resource type="Script" uid="uid://cusboqtk3ipem" path="res://scenes/onions.gd" id="1_day5j"]
 [ext_resource type="Texture2D" uid="uid://2ntrxmilsbgu" path="res://sprites/onions.png" id="2_day5j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
@@ -8,6 +9,7 @@ size = Vector2(459, 18.666668)
 [node name="Onions" type="RigidBody2D" unique_id=623993831 groups=["Instanced"]]
 lock_rotation = true
 linear_damp = 1.0
+script = ExtResource("1_day5j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
 scale = Vector2(0.75, 0.75)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://wdkmut1mmaq0"]
 
-[ext_resource type="Script" uid="uid://bdfrio8oeg47m" path="res://scenes/avocado.gd" id="1_ys0lj"]
+[ext_resource type="Script" uid="uid://bdfrio8oeg47m" path="res://scripts/avocado.gd" id="1_ys0lj"]
 [ext_resource type="Texture2D" uid="uid://cc7w6lc8fncqr" path="res://sprites/avocado.png" id="2_hvi3q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

@@ -2,6 +2,8 @@ extends Node2D
 @onready var base_list: Label = $BaseList
 @onready var platform: AnimatableBody2D = $Platform
 @onready var serve: Button = $Serve
+@onready var vegetarian: Button = $Vegetarian
+@onready var vegan: Button = $Vegan
 
 
 @onready var extras_list: Label = $ExtrasList
@@ -11,6 +13,7 @@ extends Node2D
 @export var instanced_scenes_bread: Array[PackedScene] = []
 @export var instanced_scenes_protein: Array[PackedScene] = []
 @export var instanced_scences_veg_protein: Array[PackedScene] = []
+@export var instanced_scences_vegan_protein: Array[PackedScene] = []
 @export var instanced_scenes_lettuce: Array[PackedScene] = []
 @export var instanced_scenes_extras: Array[PackedScene] = []
 @export var instanced_scenes_cheeses: Array[PackedScene] = []
@@ -21,6 +24,7 @@ extends Node2D
 @export var spawn_count_toppings: int = 1
 @export var spawn_count_topper: int = 1
 @export var spawn_size: Vector2 = Vector2(200,200)
+@export var button_group: ButtonGroup
 
 var height_offset: float = 100
 
@@ -40,6 +44,8 @@ func _process(delta: float) -> void:
 		wait.text = "READY TO MAKE"
 	if Global.sandwich_active == true and Global.serving == false:
 		wait.text = "SANDWICH IN PROCESS"
+	if Global.sandwich_active == true and Global.serving == false and Global.ready_to_serve == true:
+		wait.text = "READY TO SERVE"
 	if Global.sandwich_active == true and Global.serving == true:
 		wait.text = "SERVING SANDWICH"
 		
@@ -110,6 +116,17 @@ func generate_veg_protein()-> void:
 	var random_protein_count = randi_range(0, 2)
 	for i in random_protein_count:
 		var random_scene: PackedScene =instanced_scences_veg_protein.pick_random()
+		
+		var instance: RigidBody2D = random_scene.instantiate()
+		instance.position = Vector2(300, -50 - (i * height_offset))
+		add_child(instance)	
+		
+func generate_vegan_protein()-> void:
+	if instanced_scences_vegan_protein.is_empty():
+		return
+	var random_protein_count = randi_range(0, 2)
+	for i in random_protein_count:
+		var random_scene: PackedScene =instanced_scences_vegan_protein.pick_random()
 		
 		var instance: RigidBody2D = random_scene.instantiate()
 		instance.position = Vector2(300, -50 - (i * height_offset))
@@ -218,6 +235,7 @@ func generate_sandwich():
 		ingredient_timer.start()
 		await ingredient_timer.timeout
 		Global.sandwich_exists = true
+		Global.ready_to_serve = true
 	
 func generate_veg_sandwich():
 	if Global.sandwich_active == false:
@@ -268,6 +286,59 @@ func generate_veg_sandwich():
 		ingredient_timer.start()
 		await ingredient_timer.timeout
 		Global.sandwich_exists = true
+		Global.ready_to_serve = true
+
+func generate_vegan_sandwich():
+	if Global.sandwich_active == false:
+		Global.sandwich_active = true
+		generate_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_sauce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_vegan_protein()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_upper_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_sauce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_top_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_vegan_protein()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_upper_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_topper()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		Global.sandwich_exists = true
+		Global.ready_to_serve = true
+
 
 
 func _on_button_pressed() -> void:
@@ -279,7 +350,15 @@ func _on_button_pressed() -> void:
 			generate_veg_sandwich()
 		if Global.sandwich_active == true:
 			return
-	else:
+	elif Global.make_vegan == true:
+		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
+			generate_vegan_sandwich()
+		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
+			Global.toppings_list.clear()
+			generate_vegan_sandwich()
+		if Global.sandwich_active == true:
+			return
+	elif Global.make_no_restrictions == true:
 		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
 			generate_sandwich()
 		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
@@ -292,6 +371,8 @@ func _on_button_pressed() -> void:
 func _on_serve_pressed() -> void:
 	if Global.sandwich_exists == true:
 		Global.serving = true
+		Global.ready_to_serve = false
+		untoggle_buttons()
 		print (Global.serving)
 		var tween_remove = create_tween()
 		tween_remove.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
@@ -312,3 +393,23 @@ func _on_vegetarian_toggled(toggled_on: bool) -> void:
 		Global.make_vegetarian = true
 	else:
 		Global.make_vegetarian = false
+
+
+func _on_vegan_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Global.make_vegan = true
+	else:
+		Global.make_vegan = false
+
+func untoggle_buttons()-> void:
+	if not button_group:
+		return
+	for button in button_group.get_buttons():
+		button.button_pressed = false		
+
+
+func _on_no_restrictions_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Global.make_no_restrictions = true
+	else:
+		Global.make_no_restrictions = false

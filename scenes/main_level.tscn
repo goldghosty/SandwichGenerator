@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://b1xhmybqmqlxe" path="res://scenes/coleslaw.tscn" id="23_c88u2"]
 [ext_resource type="PackedScene" uid="uid://wdkmut1mmaq0" path="res://scenes/avocado.tscn" id="24_gr2jy"]
 [ext_resource type="PackedScene" uid="uid://dgjyrb605n5id" path="res://scenes/thousand_island.tscn" id="26_1irq3"]
+[ext_resource type="ButtonGroup" uid="uid://d0gj8fugjf1n" path="res://button_group.tres" id="33_3iae7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
 size = Vector2(1289, 30)
@@ -44,11 +45,13 @@ script = ExtResource("1_bw3m6")
 instanced_scenes_bread = Array[PackedScene]([ExtResource("2_6614m"), ExtResource("3_u2c82"), ExtResource("4_k5pu3"), ExtResource("5_cssx7")])
 instanced_scenes_protein = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("6_mwgft"), ExtResource("7_ff0s2"), ExtResource("8_1bmon"), ExtResource("9_7sk5s"), ExtResource("11_iycfq")])
 instanced_scences_veg_protein = Array[PackedScene]([ExtResource("7_ff0s2"), ExtResource("11_iycfq")])
+instanced_scences_vegan_protein = Array[PackedScene]([ExtResource("11_iycfq")])
 instanced_scenes_lettuce = Array[PackedScene]([ExtResource("5_ctebd"), ExtResource("7_2sb77"), ExtResource("11_ndwfr")])
 instanced_scenes_extras = Array[PackedScene]([ExtResource("11_siio1"), ExtResource("10_adxub"), ExtResource("14_al56o"), ExtResource("13_6nivd"), ExtResource("12_ondrs"), ExtResource("4_4mnpp"), ExtResource("18_nc5r2"), ExtResource("22_rcrbw"), ExtResource("23_c88u2"), ExtResource("24_gr2jy")])
 instanced_scenes_cheeses = Array[PackedScene]([ExtResource("8_k5pu3"), ExtResource("10_fkrx8"), ExtResource("21_sjhni")])
 instanced_scenes_sauce = Array[PackedScene]([ExtResource("14_uk2yf"), ExtResource("16_0e4v7"), ExtResource("26_1irq3")])
 instanced_topper = Array[PackedScene]([ExtResource("12_0e4v7")])
+button_group = ExtResource("33_3iae7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]
 anchor_mode = 0
@@ -117,15 +120,43 @@ offset_bottom = 46.0
 theme_override_fonts/font = ExtResource("9_iqu8w")
 text = "SERVE SANDWICH"
 
-[node name="Vegetarian" type="Button" parent="." unique_id=1928601105]
-offset_left = 625.0
-offset_top = 57.0
-offset_right = 804.0
-offset_bottom = 96.0
+[node name="Control" type="Control" parent="." unique_id=1412056339]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="Control" unique_id=578968125]
+layout_mode = 0
+offset_left = 745.0
+offset_top = 59.0
+offset_right = 1069.0
+offset_bottom = 99.0
+columns = 3
+
+[node name="NoRestrictions" type="Button" parent="Control/GridContainer" unique_id=358806959]
+layout_mode = 2
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
+button_group = ExtResource("33_3iae7")
+text = "NO RESTRICTIONS"
+
+[node name="Vegetarian" type="Button" parent="Control/GridContainer" unique_id=1928601105]
+layout_mode = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+toggle_mode = true
+button_group = ExtResource("33_3iae7")
 text = "VEGETARIAN"
+
+[node name="Vegan" type="Button" parent="Control/GridContainer" unique_id=1812033878]
+layout_mode = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+toggle_mode = true
+button_group = ExtResource("33_3iae7")
+text = "VEGAN"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Serve" to="." method="_on_serve_pressed"]
-[connection signal="toggled" from="Vegetarian" to="." method="_on_vegetarian_toggled"]
+[connection signal="toggled" from="Control/GridContainer/NoRestrictions" to="." method="_on_no_restrictions_toggled"]
+[connection signal="toggled" from="Control/GridContainer/Vegetarian" to="." method="_on_vegetarian_toggled"]
+[connection signal="toggled" from="Control/GridContainer/Vegan" to="." method="_on_vegan_toggled"]
