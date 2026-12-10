@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dgjyrb605n5id"]
+
+[ext_resource type="Script" uid="uid://ys86omn33s20" path="res://scenes/thousand_island.gd" id="1_gtyde"]
+[ext_resource type="Texture2D" uid="uid://cj2u8ehoxeigi" path="res://sprites/thousand_island.png" id="2_30uty"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(496, 30.666668)
+
+[node name="ThousandIsland" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_gtyde")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_30uty")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-1, 9.5)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

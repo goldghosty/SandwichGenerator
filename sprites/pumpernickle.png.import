@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1lxd3bd33cgp"
-path="res://.godot/imported/peantbutter.png-079b67b488f03b36b5c8cf2fe5fe7e04.ctex"
+uid="uid://du0o7gyv54441"
+path="res://.godot/imported/pumpernickle.png-cc9ab6cc974c7d92d70b42dae2a1b6dd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/peantbutter.png"
-dest_files=["res://.godot/imported/peantbutter.png-079b67b488f03b36b5c8cf2fe5fe7e04.ctex"]
+source_file="res://sprites/pumpernickle.png"
+dest_files=["res://.godot/imported/pumpernickle.png-cc9ab6cc974c7d92d70b42dae2a1b6dd.ctex"]
 
 [params]
 

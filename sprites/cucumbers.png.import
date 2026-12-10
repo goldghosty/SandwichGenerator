@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dikknuwhbk6i1"
-path="res://.godot/imported/cereal1.png-90a1a153416d072da7b0e729568812e8.ctex"
+uid="uid://daof5vbqkuyy8"
+path="res://.godot/imported/cucumbers.png-cd6645a50eee528cf27ecb0f04b4939a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/cereal1.png"
-dest_files=["res://.godot/imported/cereal1.png-90a1a153416d072da7b0e729568812e8.ctex"]
+source_file="res://sprites/cucumbers.png"
+dest_files=["res://.godot/imported/cucumbers.png-cd6645a50eee528cf27ecb0f04b4939a.ctex"]
 
 [params]
 

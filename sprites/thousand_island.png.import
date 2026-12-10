@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g6jk7js8fgj6"
-path="res://.godot/imported/newrice.png-ad88d5b99479911c4f259258bd40c5cd.ctex"
+uid="uid://cj2u8ehoxeigi"
+path="res://.godot/imported/thousand_island.png-6bff47ea38fe2327bf083cc912f656a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/newrice.png"
-dest_files=["res://.godot/imported/newrice.png-ad88d5b99479911c4f259258bd40c5cd.ctex"]
+source_file="res://sprites/thousand_island.png"
+dest_files=["res://.godot/imported/thousand_island.png-6bff47ea38fe2327bf083cc912f656a1.ctex"]
 
 [params]
 

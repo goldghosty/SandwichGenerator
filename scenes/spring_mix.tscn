@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cbqw4foqvb4qv"]
+
+[ext_resource type="Script" uid="uid://bisdx6hhg2vc6" path="res://scenes/spring_mix.gd" id="1_up20q"]
+[ext_resource type="Texture2D" uid="uid://yebpoopg7w74" path="res://sprites/spring_mix.png" id="2_sx1s4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(521, 22.5)
+
+[node name="SpringMix" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_up20q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+position = Vector2(-8, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_sx1s4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-4, 5.5625)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

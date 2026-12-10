@@ -1,20 +1,23 @@
 [gd_scene format=3 uid="uid://cc24e1igjaa0m"]
 
 [ext_resource type="Script" uid="uid://cnqu4pexsfjvn" path="res://scripts/main_level.gd" id="1_bw3m6"]
-[ext_resource type="PackedScene" uid="uid://cv2kl7y866ym2" path="res://scenes/rye.tscn" id="2_6614m"]
+[ext_resource type="PackedScene" uid="uid://cv2kl7y866ym2" path="res://scenes/pumpernickel.tscn" id="2_6614m"]
 [ext_resource type="PackedScene" uid="uid://nai1rv4bhpis" path="res://scenes/roastbeef.tscn" id="3_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://boenrdd014e2t" path="res://scenes/wheat.tscn" id="3_u2c82"]
 [ext_resource type="PackedScene" uid="uid://dsf6hh6gtc3jt" path="res://scenes/tomatoes.tscn" id="4_4mnpp"]
 [ext_resource type="PackedScene" uid="uid://m6p0xoyswryj" path="res://scenes/sourdough.tscn" id="4_k5pu3"]
+[ext_resource type="PackedScene" uid="uid://bawqnpd1wp2kh" path="res://scenes/marble_rye.tscn" id="5_cssx7"]
 [ext_resource type="PackedScene" uid="uid://bfb8y2p4dppoo" path="res://scenes/iceberg.tscn" id="5_ctebd"]
 [ext_resource type="PackedScene" uid="uid://sdofqf8qyh7q" path="res://scenes/turkey.tscn" id="6_mwgft"]
 [ext_resource type="PackedScene" uid="uid://cw5jif8guucj7" path="res://scenes/romaine.tscn" id="7_2sb77"]
 [ext_resource type="PackedScene" uid="uid://bixx2t8eyllhf" path="res://scenes/fried_egg.tscn" id="7_ff0s2"]
 [ext_resource type="PackedScene" uid="uid://vikgw6q5bhh5" path="res://scenes/hotdog.tscn" id="8_1bmon"]
 [ext_resource type="PackedScene" uid="uid://ccnml11p6a3mh" path="res://scenes/swiss_cheese.tscn" id="8_k5pu3"]
+[ext_resource type="PackedScene" uid="uid://hchrqro46rbs" path="res://scenes/sardines.tscn" id="9_7sk5s"]
 [ext_resource type="FontFile" uid="uid://lsvvw6nrh06p" path="res://pixelmix_bold.ttf" id="9_iqu8w"]
 [ext_resource type="PackedScene" uid="uid://byi27qmawo3vf" path="res://scenes/mushrooms.tscn" id="10_adxub"]
 [ext_resource type="PackedScene" uid="uid://c6d03h0e6wybs" path="res://scenes/cheddar_cheese.tscn" id="10_fkrx8"]
+[ext_resource type="PackedScene" uid="uid://cbqw4foqvb4qv" path="res://scenes/spring_mix.tscn" id="11_ndwfr"]
 [ext_resource type="PackedScene" uid="uid://yntnlq6h7j0k" path="res://scenes/french_fries.tscn" id="11_siio1"]
 [ext_resource type="PackedScene" uid="uid://c4yf2x6voex3k" path="res://scenes/pickle_blue.tscn" id="12_0e4v7"]
 [ext_resource type="PackedScene" uid="uid://5b0rjclo3bq0" path="res://scenes/smoked_beets.tscn" id="12_ondrs"]
@@ -22,18 +25,21 @@
 [ext_resource type="PackedScene" uid="uid://b7kodd3fl2lk5" path="res://scenes/onions.tscn" id="14_al56o"]
 [ext_resource type="PackedScene" uid="uid://ch7c301inrke2" path="res://scenes/mustard.tscn" id="14_uk2yf"]
 [ext_resource type="PackedScene" uid="uid://bj2qn3alokq2g" path="res://scenes/mayo.tscn" id="16_0e4v7"]
+[ext_resource type="PackedScene" uid="uid://v5pucby5xgf4" path="res://scenes/cucumbers.tscn" id="18_nc5r2"]
+[ext_resource type="PackedScene" uid="uid://1aae6da0pi17" path="res://scenes/pepper_jack.tscn" id="21_sjhni"]
+[ext_resource type="PackedScene" uid="uid://dgjyrb605n5id" path="res://scenes/thousand_island.tscn" id="26_1irq3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
 size = Vector2(1289, 30)
 
 [node name="MainLevel" type="Node2D" unique_id=1155052543]
 script = ExtResource("1_bw3m6")
-instanced_scenes_bread = Array[PackedScene]([ExtResource("2_6614m"), ExtResource("3_u2c82"), ExtResource("4_k5pu3")])
-instanced_scenes_protein = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("6_mwgft"), ExtResource("7_ff0s2"), ExtResource("8_1bmon")])
-instanced_scenes_lettuce = Array[PackedScene]([ExtResource("5_ctebd"), ExtResource("7_2sb77")])
-instanced_scenes_extras = Array[PackedScene]([ExtResource("11_siio1"), ExtResource("10_adxub"), ExtResource("14_al56o"), ExtResource("13_6nivd"), ExtResource("12_ondrs"), ExtResource("4_4mnpp")])
-instanced_scenes_cheeses = Array[PackedScene]([ExtResource("8_k5pu3"), ExtResource("10_fkrx8")])
-instanced_scenes_sauce = Array[PackedScene]([ExtResource("14_uk2yf"), ExtResource("16_0e4v7")])
+instanced_scenes_bread = Array[PackedScene]([ExtResource("2_6614m"), ExtResource("3_u2c82"), ExtResource("4_k5pu3"), ExtResource("5_cssx7")])
+instanced_scenes_protein = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("6_mwgft"), ExtResource("7_ff0s2"), ExtResource("8_1bmon"), ExtResource("9_7sk5s")])
+instanced_scenes_lettuce = Array[PackedScene]([ExtResource("5_ctebd"), ExtResource("7_2sb77"), ExtResource("11_ndwfr")])
+instanced_scenes_extras = Array[PackedScene]([ExtResource("11_siio1"), ExtResource("10_adxub"), ExtResource("14_al56o"), ExtResource("13_6nivd"), ExtResource("12_ondrs"), ExtResource("4_4mnpp"), ExtResource("18_nc5r2")])
+instanced_scenes_cheeses = Array[PackedScene]([ExtResource("8_k5pu3"), ExtResource("10_fkrx8"), ExtResource("21_sjhni")])
+instanced_scenes_sauce = Array[PackedScene]([ExtResource("14_uk2yf"), ExtResource("16_0e4v7"), ExtResource("26_1irq3")])
 instanced_topper = Array[PackedScene]([ExtResource("12_0e4v7")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://1aae6da0pi17"]
+
+[ext_resource type="Script" uid="uid://bqafwrh81irnk" path="res://scenes/pepper_jack.gd" id="1_8fd1s"]
+[ext_resource type="Texture2D" uid="uid://cfkluvslht4vh" path="res://sprites/pepper_jack.png" id="2_8fd1s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(496, 22.000002)
+
+[node name="PepperJack" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_8fd1s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+position = Vector2(-3, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_8fd1s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-1, 14.250001)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

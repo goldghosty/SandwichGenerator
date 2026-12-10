@@ -86,6 +86,10 @@ func generate_top_lettuce()-> void:
 		var instance = instanced_scenes_lettuce[1].instantiate()
 		instance.position = Vector2(300,-50)
 		add_child(instance)
+	elif Global.base_green == "Spring Mix":
+		var instance = instanced_scenes_lettuce[2].instantiate()
+		instance.position = Vector2(300,-50)
+		add_child(instance)
 		
 
 func generate_protein()-> void:
@@ -115,7 +119,7 @@ func generate_cheese()-> void:
 func generate_extras()-> void:
 	if instanced_scenes_extras.is_empty():
 		return
-	var random_veggie_count = randi_range(1, 3)
+	var random_veggie_count = randi_range(1, 2)
 	for i in random_veggie_count:
 		var random_scene: PackedScene =instanced_scenes_extras.pick_random()
 		
@@ -127,7 +131,7 @@ func generate_extras()-> void:
 func generate_upper_bread()-> void:
 	if instanced_scenes_bread.is_empty():
 		return
-	if Global.base_bread == "Rye":
+	if Global.base_bread == "Pumpernickel":
 		var instance = instanced_scenes_bread[0].instantiate()
 		instance.position = Vector2(300, -50)
 		add_child(instance)
@@ -137,6 +141,10 @@ func generate_upper_bread()-> void:
 		add_child(instance)
 	elif Global.base_bread == "Sourdough":
 		var instance = instanced_scenes_bread[2].instantiate()
+		instance.position = Vector2(300, -50)
+		add_child(instance)
+	elif Global.base_bread == "Marble Rye":
+		var instance = instanced_scenes_bread[3].instantiate()
 		instance.position = Vector2(300, -50)
 		add_child(instance)
 	
@@ -169,6 +177,9 @@ func generate_sandwich():
 		ingredient_timer.start()
 		await ingredient_timer.timeout
 		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
 		ingredient_timer.start()
 		await ingredient_timer.timeout
 		generate_upper_bread()

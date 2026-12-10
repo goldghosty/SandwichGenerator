@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
 size = Vector2(513, 40)
 
-[node name="Rye" type="RigidBody2D" unique_id=441457714 groups=["Instanced"]]
+[node name="Pumpernickel" type="RigidBody2D" unique_id=441457714 groups=["Instanced"]]
 lock_rotation = true
 linear_damp = 1.0
 script = ExtResource("1_bq6y6")

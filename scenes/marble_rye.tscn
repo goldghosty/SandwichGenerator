@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bawqnpd1wp2kh"]
+
+[ext_resource type="Script" uid="uid://be43nqgnbvhrf" path="res://scenes/marble_rye.gd" id="1_j0ius"]
+[ext_resource type="Texture2D" uid="uid://bgo83hmji05rd" path="res://sprites/marble_rye.png" id="2_0ubbf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qxbf"]
+size = Vector2(513, 38.5)
+
+[node name="MarbleRye" type="RigidBody2D" unique_id=441457714 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_j0ius")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+position = Vector2(4, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_0ubbf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=476904183]
+position = Vector2(8, 17)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_6qxbf")
