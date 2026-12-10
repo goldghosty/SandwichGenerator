@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ba1j6fy8bl7fh" path="res://sprites/iceberg_letuce.png" id="2_l0ar6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
-size = Vector2(521, 41)
+size = Vector2(521, 30.5)
 
 [node name="Iceberg" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
 lock_rotation = true
@@ -17,6 +17,6 @@ scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_l0ar6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
-position = Vector2(-4, 12.5)
+position = Vector2(-4, 16.4375)
 scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_bq6y6")

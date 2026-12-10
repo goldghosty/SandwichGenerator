@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bawqnpd1wp2kh"]
 
-[ext_resource type="Script" uid="uid://be43nqgnbvhrf" path="res://scenes/marble_rye.gd" id="1_j0ius"]
+[ext_resource type="Script" uid="uid://be43nqgnbvhrf" path="res://scripts/marble_rye.gd" id="1_j0ius"]
 [ext_resource type="Texture2D" uid="uid://bgo83hmji05rd" path="res://sprites/marble_rye.png" id="2_0ubbf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6qxbf"]

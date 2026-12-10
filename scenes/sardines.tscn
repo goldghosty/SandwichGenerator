@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hchrqro46rbs"]
 
-[ext_resource type="Script" uid="uid://c17idkq7pvw3k" path="res://scenes/sardines.gd" id="1_64oja"]
+[ext_resource type="Script" uid="uid://c17idkq7pvw3k" path="res://scripts/sardines.gd" id="1_64oja"]
 [ext_resource type="Texture2D" uid="uid://8pya0k8m8vrf" path="res://sprites/sardines.png" id="2_o1k3n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

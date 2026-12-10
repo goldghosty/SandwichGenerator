@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://yntnlq6h7j0k"]
 
-[ext_resource type="Script" uid="uid://brwm3r50s4lo4" path="res://scenes/french_fries.gd" id="1_niohe"]
+[ext_resource type="Script" uid="uid://brwm3r50s4lo4" path="res://scripts/french_fries.gd" id="1_niohe"]
 [ext_resource type="Texture2D" uid="uid://c2nh14uk7duk3" path="res://sprites/fries.png" id="2_1e4lm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

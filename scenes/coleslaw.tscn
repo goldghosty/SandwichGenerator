@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b1xhmybqmqlxe"]
+
+[ext_resource type="Script" uid="uid://de2ynkdhrkscs" path="res://scenes/coleslaw.gd" id="1_80m3b"]
+[ext_resource type="Texture2D" uid="uid://bwuaatph14etx" path="res://sprites/coleslaw.png" id="2_80m3b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(521, 19.833332)
+
+[node name="Coleslaw" type="RigidBody2D" unique_id=311652725 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_80m3b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+position = Vector2(-8, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_80m3b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-4, 4.5625)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

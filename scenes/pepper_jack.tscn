@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1aae6da0pi17"]
 
-[ext_resource type="Script" uid="uid://bqafwrh81irnk" path="res://scenes/pepper_jack.gd" id="1_8fd1s"]
+[ext_resource type="Script" uid="uid://bqafwrh81irnk" path="res://scripts/pepper_jack.gd" id="1_8fd1s"]
 [ext_resource type="Texture2D" uid="uid://cfkluvslht4vh" path="res://sprites/pepper_jack.png" id="2_8fd1s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

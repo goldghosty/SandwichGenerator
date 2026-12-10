@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://btl7gx87djael"]
+
+[ext_resource type="Script" uid="uid://ckwby253yoey5" path="res://scripts/grilled_tofu.gd" id="1_b26fg"]
+[ext_resource type="Texture2D" uid="uid://cxi0jynjd51xq" path="res://sprites/grilled_tofu.png" id="2_l3s5r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(490, 41.833336)
+
+[node name="GrilledTofu" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_b26fg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_l3s5r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-9, 12.6875)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

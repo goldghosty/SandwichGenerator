@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bmhhn7s8t71h0"
-path="res://.godot/imported/Square.ttf-e2ef5b5e034df66c19740ee22ff6e467.fontdata"
+path="res://.godot/imported/Square.ttf-63dc52fde4edc8a82f954c66450e791f.fontdata"
 
 [deps]
 
-source_file="res://Square.ttf"
-dest_files=["res://.godot/imported/Square.ttf-e2ef5b5e034df66c19740ee22ff6e467.fontdata"]
+source_file="res://Fonts/Square.ttf"
+dest_files=["res://.godot/imported/Square.ttf-63dc52fde4edc8a82f954c66450e791f.fontdata"]
 
 [params]
 

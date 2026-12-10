@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://v5pucby5xgf4"]
 
-[ext_resource type="Script" uid="uid://dpxogbivhfc2p" path="res://scenes/cucumbers.gd" id="1_gwsc2"]
+[ext_resource type="Script" uid="uid://dpxogbivhfc2p" path="res://scripts/cucumbers.gd" id="1_gwsc2"]
 [ext_resource type="Texture2D" uid="uid://daof5vbqkuyy8" path="res://sprites/cucumbers.png" id="2_yctba"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

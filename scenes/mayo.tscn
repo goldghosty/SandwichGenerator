@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bj2qn3alokq2g"]
 
-[ext_resource type="Script" uid="uid://bg004jqsjoyvh" path="res://scenes/mayo.gd" id="1_a81m1"]
+[ext_resource type="Script" uid="uid://bg004jqsjoyvh" path="res://scripts/mayo.gd" id="1_a81m1"]
 [ext_resource type="Texture2D" uid="uid://dwxxbrwukfsx1" path="res://sprites/mayo.png" id="2_l8jvg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

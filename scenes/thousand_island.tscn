@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dgjyrb605n5id"]
 
-[ext_resource type="Script" uid="uid://ys86omn33s20" path="res://scenes/thousand_island.gd" id="1_gtyde"]
+[ext_resource type="Script" uid="uid://ys86omn33s20" path="res://scripts/thousand_island.gd" id="1_gtyde"]
 [ext_resource type="Texture2D" uid="uid://cj2u8ehoxeigi" path="res://sprites/thousand_island.png" id="2_30uty"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vikgw6q5bhh5"]
 
-[ext_resource type="Script" uid="uid://bkr8vxp0p22yd" path="res://scenes/hotdog.gd" id="1_joqqu"]
+[ext_resource type="Script" uid="uid://bkr8vxp0p22yd" path="res://scripts/hotdog.gd" id="1_joqqu"]
 [ext_resource type="Texture2D" uid="uid://baci82krasctq" path="res://sprites/hot dog.png" id="2_c5awu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

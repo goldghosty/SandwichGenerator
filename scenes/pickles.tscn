@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cs3ks3cmk22pq"]
 
-[ext_resource type="Script" uid="uid://c2l7sk8h4n1bl" path="res://scenes/pickles.gd" id="1_dd86o"]
+[ext_resource type="Script" uid="uid://c2l7sk8h4n1bl" path="res://scripts/pickles.gd" id="1_dd86o"]
 [ext_resource type="Texture2D" uid="uid://lq835rp71y22" path="res://sprites/pickles.png" id="2_r53sm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

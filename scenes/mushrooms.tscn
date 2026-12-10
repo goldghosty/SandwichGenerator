@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byi27qmawo3vf"]
 
-[ext_resource type="Script" uid="uid://dc0bns0ywmrcp" path="res://mushrooms.gd" id="1_gjkia"]
+[ext_resource type="Script" uid="uid://dc0bns0ywmrcp" path="res://scripts/mushrooms.gd" id="1_gjkia"]
 [ext_resource type="Texture2D" uid="uid://b1glnjao60x5q" path="res://sprites/mushrooms.png" id="2_g5jiy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

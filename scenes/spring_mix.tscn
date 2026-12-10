@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbqw4foqvb4qv"]
 
-[ext_resource type="Script" uid="uid://bisdx6hhg2vc6" path="res://scenes/spring_mix.gd" id="1_up20q"]
+[ext_resource type="Script" uid="uid://bisdx6hhg2vc6" path="res://scripts/spring_mix.gd" id="1_up20q"]
 [ext_resource type="Texture2D" uid="uid://yebpoopg7w74" path="res://sprites/spring_mix.png" id="2_sx1s4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
