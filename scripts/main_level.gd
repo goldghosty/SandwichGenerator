@@ -23,6 +23,7 @@ extends Node2D
 @export var spawn_count_sauce: int = 1
 @export var spawn_count_topper: int = 1
 @export var button_group: ButtonGroup
+@export var button_group_size: ButtonGroup
 
 var height_offset: float = 100
 
@@ -234,6 +235,39 @@ func generate_sandwich():
 		await ingredient_timer.timeout
 		Global.sandwich_exists = true
 		Global.ready_to_serve = true
+
+func generate_small_sandwich():
+	if Global.sandwich_active == false:
+		Global.sandwich_active = true
+		generate_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_sauce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_protein()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_upper_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_topper()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		Global.sandwich_exists = true
+		Global.ready_to_serve = true
 	
 func generate_veg_sandwich():
 	if Global.sandwich_active == false:
@@ -266,6 +300,39 @@ func generate_veg_sandwich():
 		ingredient_timer.start()
 		await ingredient_timer.timeout
 		generate_top_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_veg_protein()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_upper_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_topper()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		Global.sandwich_exists = true
+		Global.ready_to_serve = true
+
+func generate_small_veg_sandwich():
+	if Global.sandwich_active == false:
+		Global.sandwich_active = true
+		generate_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_sauce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
 		ingredient_timer.start()
 		await ingredient_timer.timeout
 		generate_veg_protein()
@@ -337,10 +404,42 @@ func generate_vegan_sandwich():
 		Global.sandwich_exists = true
 		Global.ready_to_serve = true
 
+func generate_small_vegan_sandwich():
+	if Global.sandwich_active == false:
+		Global.sandwich_active = true
+		generate_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_sauce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_base_lettuce()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_vegan_protein()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_cheese()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_extras()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_upper_bread()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		generate_topper()
+		ingredient_timer.start()
+		await ingredient_timer.timeout
+		Global.sandwich_exists = true
+		Global.ready_to_serve = true
 
 
 func _on_button_pressed() -> void:
-	if Global.make_vegetarian == true:
+	if Global.make_vegetarian == true and Global.make_dagwood == true:
 		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
 			generate_veg_sandwich()
 		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
@@ -348,7 +447,7 @@ func _on_button_pressed() -> void:
 			generate_veg_sandwich()
 		if Global.sandwich_active == true:
 			return
-	elif Global.make_vegan == true:
+	elif Global.make_vegan == true and Global.make_dagwood == true:
 		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
 			generate_vegan_sandwich()
 		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
@@ -356,12 +455,36 @@ func _on_button_pressed() -> void:
 			generate_vegan_sandwich()
 		if Global.sandwich_active == true:
 			return
-	elif Global.make_no_restrictions == true:
+	elif Global.make_no_restrictions == true and Global.make_dagwood == true:
 		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
 			generate_sandwich()
 		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
 			Global.toppings_list.clear()
 			generate_sandwich()
+		if Global.sandwich_active == true:
+			return
+	elif Global.make_vegetarian == true and Global.make_small == true:
+		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
+			generate_small_veg_sandwich()
+		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
+			Global.toppings_list.clear()
+			generate_small_veg_sandwich()
+		if Global.sandwich_active == true:
+			return
+	elif Global.make_vegan == true and Global.make_small == true:
+		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
+			generate_small_vegan_sandwich()
+		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
+			Global.toppings_list.clear()
+			generate_small_vegan_sandwich()
+		if Global.sandwich_active == true:
+			return
+	elif Global.make_no_restrictions == true and Global.make_small == true:
+		if Global.sandwich_active == false and Global.sandwich_exists == false and Global.serving == false:
+			generate_small_sandwich()
+		if Global.sandwich_active == false and Global.sandwich_exists == true and Global.serving == false:
+			Global.toppings_list.clear()
+			generate_small_sandwich()
 		if Global.sandwich_active == true:
 			return
 
@@ -404,10 +527,27 @@ func untoggle_buttons()-> void:
 		return
 	for button in button_group.get_buttons():
 		button.button_pressed = false		
-
+	if not button_group_size:
+		return
+	for button in button_group_size.get_buttons():
+		button.button_pressed = false
 
 func _on_no_restrictions_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		Global.make_no_restrictions = true
 	else:
 		Global.make_no_restrictions = false
+
+
+func _on_dagwood_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Global.make_dagwood = true
+	else:
+		Global.make_dagwood = false
+
+
+func _on_small_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		Global.make_small = true
+	else:
+		Global.make_small = false

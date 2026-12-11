@@ -21,8 +21,11 @@
 [ext_resource type="PackedScene" uid="uid://cbqw4foqvb4qv" path="res://scenes/spring_mix.tscn" id="11_ndwfr"]
 [ext_resource type="PackedScene" uid="uid://yntnlq6h7j0k" path="res://scenes/french_fries.tscn" id="11_siio1"]
 [ext_resource type="PackedScene" uid="uid://c4yf2x6voex3k" path="res://scenes/pickle_blue.tscn" id="12_0e4v7"]
+[ext_resource type="PackedScene" uid="uid://chr28todkr38" path="res://scenes/bacon.tscn" id="12_cycrt"]
 [ext_resource type="PackedScene" uid="uid://5b0rjclo3bq0" path="res://scenes/smoked_beets.tscn" id="12_ondrs"]
 [ext_resource type="PackedScene" uid="uid://cs3ks3cmk22pq" path="res://scenes/pickles.tscn" id="13_6nivd"]
+[ext_resource type="PackedScene" uid="uid://d2w32mmfpe3au" path="res://scenes/portobello.tscn" id="13_pfmml"]
+[ext_resource type="PackedScene" uid="uid://c52g60ceqbls8" path="res://scenes/hummus.tscn" id="13_yl4j0"]
 [ext_resource type="PackedScene" uid="uid://b7kodd3fl2lk5" path="res://scenes/onions.tscn" id="14_al56o"]
 [ext_resource type="PackedScene" uid="uid://ch7c301inrke2" path="res://scenes/mustard.tscn" id="14_uk2yf"]
 [ext_resource type="PackedScene" uid="uid://bj2qn3alokq2g" path="res://scenes/mayo.tscn" id="16_0e4v7"]
@@ -32,7 +35,10 @@
 [ext_resource type="PackedScene" uid="uid://b1xhmybqmqlxe" path="res://scenes/coleslaw.tscn" id="23_c88u2"]
 [ext_resource type="PackedScene" uid="uid://wdkmut1mmaq0" path="res://scenes/avocado.tscn" id="24_gr2jy"]
 [ext_resource type="PackedScene" uid="uid://dgjyrb605n5id" path="res://scenes/thousand_island.tscn" id="26_1irq3"]
+[ext_resource type="PackedScene" uid="uid://db351gyrgi8e2" path="res://scenes/mozzarella.tscn" id="30_kxeow"]
 [ext_resource type="ButtonGroup" uid="uid://d0gj8fugjf1n" path="res://button_group.tres" id="33_3iae7"]
+[ext_resource type="PackedScene" uid="uid://di2xpvyity3gi" path="res://scenes/pesto.tscn" id="34_gwyuf"]
+[ext_resource type="ButtonGroup" uid="uid://b7wshsve3n8gy" path="res://button_group_size.tres" id="35_7ul7a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
 size = Vector2(1289, 30)
@@ -43,15 +49,16 @@ bg_color = Color(0.9587771, 0.2918269, 0.7244837, 1)
 [node name="MainLevel" type="Node2D" unique_id=1155052543]
 script = ExtResource("1_bw3m6")
 instanced_scenes_bread = Array[PackedScene]([ExtResource("2_6614m"), ExtResource("3_u2c82"), ExtResource("4_k5pu3"), ExtResource("5_cssx7")])
-instanced_scenes_protein = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("6_mwgft"), ExtResource("7_ff0s2"), ExtResource("8_1bmon"), ExtResource("9_7sk5s"), ExtResource("11_iycfq")])
-instanced_scences_veg_protein = Array[PackedScene]([ExtResource("7_ff0s2"), ExtResource("11_iycfq")])
-instanced_scences_vegan_protein = Array[PackedScene]([ExtResource("11_iycfq")])
+instanced_scenes_protein = Array[PackedScene]([ExtResource("3_5ymk8"), ExtResource("6_mwgft"), ExtResource("7_ff0s2"), ExtResource("8_1bmon"), ExtResource("9_7sk5s"), ExtResource("11_iycfq"), ExtResource("12_cycrt"), ExtResource("13_yl4j0")])
+instanced_scences_veg_protein = Array[PackedScene]([ExtResource("7_ff0s2"), ExtResource("11_iycfq"), ExtResource("13_pfmml"), ExtResource("13_yl4j0")])
+instanced_scences_vegan_protein = Array[PackedScene]([ExtResource("11_iycfq"), ExtResource("13_pfmml"), ExtResource("13_yl4j0")])
 instanced_scenes_lettuce = Array[PackedScene]([ExtResource("5_ctebd"), ExtResource("7_2sb77"), ExtResource("11_ndwfr")])
 instanced_scenes_extras = Array[PackedScene]([ExtResource("11_siio1"), ExtResource("10_adxub"), ExtResource("14_al56o"), ExtResource("13_6nivd"), ExtResource("12_ondrs"), ExtResource("4_4mnpp"), ExtResource("18_nc5r2"), ExtResource("22_rcrbw"), ExtResource("23_c88u2"), ExtResource("24_gr2jy")])
-instanced_scenes_cheeses = Array[PackedScene]([ExtResource("8_k5pu3"), ExtResource("10_fkrx8"), ExtResource("21_sjhni")])
-instanced_scenes_sauce = Array[PackedScene]([ExtResource("14_uk2yf"), ExtResource("16_0e4v7"), ExtResource("26_1irq3")])
+instanced_scenes_cheeses = Array[PackedScene]([ExtResource("8_k5pu3"), ExtResource("10_fkrx8"), ExtResource("21_sjhni"), ExtResource("30_kxeow")])
+instanced_scenes_sauce = Array[PackedScene]([ExtResource("14_uk2yf"), ExtResource("16_0e4v7"), ExtResource("26_1irq3"), ExtResource("34_gwyuf")])
 instanced_topper = Array[PackedScene]([ExtResource("12_0e4v7")])
 button_group = ExtResource("33_3iae7")
+button_group_size = ExtResource("35_7ul7a")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]
 anchor_mode = 0
@@ -86,17 +93,17 @@ text = "MAKE SANDWICH
 "
 
 [node name="BaseList" type="Label" parent="." unique_id=1502187275]
-offset_left = 725.0
-offset_top = 97.0
-offset_right = 887.0
-offset_bottom = 165.0
+offset_left = 630.0
+offset_top = 169.0
+offset_right = 792.0
+offset_bottom = 237.0
 theme_override_fonts/font = ExtResource("9_iqu8w")
 
 [node name="ExtrasList" type="Label" parent="." unique_id=446843707]
-offset_left = 724.0
-offset_top = 191.0
-offset_right = 888.0
-offset_bottom = 329.0
+offset_left = 628.0
+offset_top = 218.0
+offset_right = 1148.0
+offset_bottom = 513.0
 theme_override_fonts/font = ExtResource("9_iqu8w")
 
 [node name="IngredientTimer" type="Timer" parent="." unique_id=1713385279]
@@ -127,37 +134,61 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="GridContainer" type="GridContainer" parent="Control" unique_id=578968125]
+[node name="Dietary" type="GridContainer" parent="Control" unique_id=578968125]
 layout_mode = 0
-offset_left = 745.0
-offset_top = 59.0
-offset_right = 1069.0
-offset_bottom = 99.0
+offset_left = 625.0
+offset_top = 72.0
+offset_right = 949.0
+offset_bottom = 112.0
 columns = 3
 
-[node name="NoRestrictions" type="Button" parent="Control/GridContainer" unique_id=358806959]
+[node name="NoRestrictions" type="Button" parent="Control/Dietary" unique_id=358806959]
 layout_mode = 2
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
 text = "NO RESTRICTIONS"
 
-[node name="Vegetarian" type="Button" parent="Control/GridContainer" unique_id=1928601105]
+[node name="Vegetarian" type="Button" parent="Control/Dietary" unique_id=1928601105]
 layout_mode = 2
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
 text = "VEGETARIAN"
 
-[node name="Vegan" type="Button" parent="Control/GridContainer" unique_id=1812033878]
+[node name="Vegan" type="Button" parent="Control/Dietary" unique_id=1812033878]
 layout_mode = 2
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
 text = "VEGAN"
 
+[node name="Size" type="GridContainer" parent="Control" unique_id=907323498]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 126.0
+offset_right = 948.0
+offset_bottom = 166.0
+columns = 3
+
+[node name="Dagwood" type="Button" parent="Control/Size" unique_id=329524109]
+layout_mode = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+toggle_mode = true
+button_group = ExtResource("35_7ul7a")
+text = "DAGWOOD"
+
+[node name="Small" type="Button" parent="Control/Size" unique_id=1595778539]
+layout_mode = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+toggle_mode = true
+button_group = ExtResource("35_7ul7a")
+text = "TRADITIONAL"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Serve" to="." method="_on_serve_pressed"]
-[connection signal="toggled" from="Control/GridContainer/NoRestrictions" to="." method="_on_no_restrictions_toggled"]
-[connection signal="toggled" from="Control/GridContainer/Vegetarian" to="." method="_on_vegetarian_toggled"]
-[connection signal="toggled" from="Control/GridContainer/Vegan" to="." method="_on_vegan_toggled"]
+[connection signal="toggled" from="Control/Dietary/NoRestrictions" to="." method="_on_no_restrictions_toggled"]
+[connection signal="toggled" from="Control/Dietary/Vegetarian" to="." method="_on_vegetarian_toggled"]
+[connection signal="toggled" from="Control/Dietary/Vegan" to="." method="_on_vegan_toggled"]
+[connection signal="toggled" from="Control/Size/Dagwood" to="." method="_on_dagwood_toggled"]
+[connection signal="toggled" from="Control/Size/Small" to="." method="_on_small_toggled"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c52g60ceqbls8"]
+
+[ext_resource type="Script" uid="uid://0d76x4mk8bc8" path="res://scenes/hummus.gd" id="1_k5nqu"]
+[ext_resource type="Texture2D" uid="uid://kj8i0so1dc4n" path="res://sprites/hummus.png" id="2_k5nqu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(490, 17.333334)
+
+[node name="Hummus" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_k5nqu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+position = Vector2(-5, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_k5nqu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(-8, 6.5)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

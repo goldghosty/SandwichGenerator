@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d2w32mmfpe3au"]
+
+[ext_resource type="Script" uid="uid://c777gcyah4qfn" path="res://scenes/portobello.gd" id="1_k1g1p"]
+[ext_resource type="Texture2D" uid="uid://dmx5kkts0prl0" path="res://sprites/portobello.png" id="2_k1g1p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
+size = Vector2(459, 24.000002)
+
+[node name="Portobello" type="RigidBody2D" unique_id=623993831 groups=["Instanced"]]
+lock_rotation = true
+linear_damp = 1.0
+script = ExtResource("1_k1g1p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1216385135]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_k1g1p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
+position = Vector2(6.5, 10)
+scale = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_bq6y6")

@@ -12,6 +12,8 @@ var serving = false
 var make_vegetarian = false
 var make_vegan = false
 var make_no_restrictions = false
+var make_dagwood = false
+var make_small = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
