@@ -39,9 +39,20 @@
 [ext_resource type="ButtonGroup" uid="uid://d0gj8fugjf1n" path="res://button_group.tres" id="33_3iae7"]
 [ext_resource type="PackedScene" uid="uid://di2xpvyity3gi" path="res://scenes/pesto.tscn" id="34_gwyuf"]
 [ext_resource type="ButtonGroup" uid="uid://b7wshsve3n8gy" path="res://button_group_size.tres" id="35_7ul7a"]
+[ext_resource type="FontFile" uid="uid://bmhhn7s8t71h0" path="res://Fonts/Square.ttf" id="40_hdbb3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
-size = Vector2(1289, 30)
+size = Vector2(575, 63)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdbb3"]
+bg_color = Color(0.012374718, 0.20130062, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxuvg"]
+bg_color = Color(0.6, 0.11372549, 0.015686275, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gr2jy"]
 bg_color = Color(0.9587771, 0.2918269, 0.7244837, 1)
@@ -66,16 +77,30 @@ anchor_mode = 0
 [node name="Marker2D" type="Marker2D" parent="." unique_id=362076607]
 position = Vector2(320, 192)
 
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=724366125]
+offset_left = 589.0
+offset_top = 23.0
+offset_right = 1196.0
+offset_bottom = 681.0
+color = Color(0.7587037, 0.7149969, 0.66120386, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2005480012]
+offset_left = 610.0
+offset_top = 42.0
+offset_right = 1174.0
+offset_bottom = 653.0
+color = Color(0.03529412, 0.043137256, 0, 1)
+
 [node name="Platform" type="AnimatableBody2D" parent="." unique_id=353227515]
 position = Vector2(0, 320)
 
 [node name="ColorRect" type="ColorRect" parent="Platform" unique_id=1555114824]
 offset_top = 315.0
-offset_right = 1278.0
-offset_bottom = 365.0
+offset_right = 562.0
+offset_bottom = 377.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=756967150]
-position = Vector2(634.5, 330)
+position = Vector2(277.5, 346.5)
 shape = SubResource("RectangleShape2D_6614m")
 
 [node name="Button" type="Button" parent="." unique_id=1316146889]
@@ -83,27 +108,29 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 623.0
-offset_top = 19.0
+offset_top = 50.0
 offset_right = 795.0
-offset_bottom = 50.0
+offset_bottom = 81.0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("9_iqu8w")
 theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_hdbb3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uxuvg")
 text = "MAKE SANDWICH
 "
 
 [node name="BaseList" type="Label" parent="." unique_id=1502187275]
-offset_left = 630.0
-offset_top = 169.0
-offset_right = 792.0
-offset_bottom = 237.0
+offset_left = 627.0
+offset_top = 194.0
+offset_right = 789.0
+offset_bottom = 262.0
 theme_override_fonts/font = ExtResource("9_iqu8w")
 
 [node name="ExtrasList" type="Label" parent="." unique_id=446843707]
-offset_left = 628.0
-offset_top = 218.0
-offset_right = 1148.0
-offset_bottom = 513.0
+offset_left = 635.0
+offset_top = 251.0
+offset_right = 1155.0
+offset_bottom = 590.0
 theme_override_fonts/font = ExtResource("9_iqu8w")
 
 [node name="IngredientTimer" type="Timer" parent="." unique_id=1713385279]
@@ -115,16 +142,16 @@ position = Vector2(225, 634)
 
 [node name="Wait" type="Label" parent="." unique_id=1044657426]
 offset_left = 787.0
-offset_top = 552.0
+offset_top = 603.0
 offset_right = 1134.0
-offset_bottom = 610.0
+offset_bottom = 661.0
 theme_override_fonts/font = ExtResource("9_iqu8w")
 
 [node name="Serve" type="Button" parent="." unique_id=791029023]
-offset_left = 1037.0
-offset_top = 22.0
-offset_right = 1217.0
-offset_bottom = 46.0
+offset_left = 977.0
+offset_top = 50.0
+offset_right = 1157.0
+offset_bottom = 74.0
 theme_override_fonts/font = ExtResource("9_iqu8w")
 text = "SERVE SANDWICH"
 
@@ -136,14 +163,15 @@ offset_bottom = 40.0
 
 [node name="Dietary" type="GridContainer" parent="Control" unique_id=578968125]
 layout_mode = 0
-offset_left = 625.0
-offset_top = 72.0
-offset_right = 949.0
-offset_bottom = 112.0
+offset_left = 621.0
+offset_top = 147.0
+offset_right = 945.0
+offset_bottom = 187.0
 columns = 3
 
 [node name="NoRestrictions" type="Button" parent="Control/Dietary" unique_id=358806959]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("40_hdbb3")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
@@ -151,6 +179,7 @@ text = "NO RESTRICTIONS"
 
 [node name="Vegetarian" type="Button" parent="Control/Dietary" unique_id=1928601105]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("40_hdbb3")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
@@ -158,6 +187,7 @@ text = "VEGETARIAN"
 
 [node name="Vegan" type="Button" parent="Control/Dietary" unique_id=1812033878]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("40_hdbb3")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
@@ -165,14 +195,15 @@ text = "VEGAN"
 
 [node name="Size" type="GridContainer" parent="Control" unique_id=907323498]
 layout_mode = 0
-offset_left = 624.0
-offset_top = 126.0
-offset_right = 948.0
-offset_bottom = 166.0
+offset_left = 978.0
+offset_top = 143.0
+offset_right = 1302.0
+offset_bottom = 183.0
 columns = 3
 
 [node name="Dagwood" type="Button" parent="Control/Size" unique_id=329524109]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("40_hdbb3")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("35_7ul7a")
@@ -180,10 +211,27 @@ text = "DAGWOOD"
 
 [node name="Small" type="Button" parent="Control/Size" unique_id=1595778539]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("40_hdbb3")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("35_7ul7a")
 text = "TRADITIONAL"
+
+[node name="DietaryRestrictions" type="Label" parent="." unique_id=1783333395]
+offset_left = 624.0
+offset_top = 120.0
+offset_right = 856.0
+offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("9_iqu8w")
+text = "DIETARY RESTRICTIONS"
+
+[node name="Sandwichsize" type="Label" parent="." unique_id=1702723662]
+offset_left = 981.0
+offset_top = 117.0
+offset_right = 1213.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("9_iqu8w")
+text = "STYLE"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Serve" to="." method="_on_serve_pressed"]

@@ -40,13 +40,13 @@ func _process(delta: float) -> void:
 	extras_list.text = "\n".join(Global.toppings_list)
 	
 	if Global.sandwich_active == false and Global.serving == false:
-		wait.text = "READY TO MAKE"
+		wait.text = "STATUS: READY TO MAKE"
 	if Global.sandwich_active == true and Global.serving == false:
-		wait.text = "SANDWICH IN PROCESS"
+		wait.text = "STATUS: SANDWICH IN PROCESS"
 	if Global.sandwich_active == true and Global.serving == false and Global.ready_to_serve == true:
-		wait.text = "READY TO SERVE"
+		wait.text = "STATUS: READY TO SERVE"
 	if Global.sandwich_active == true and Global.serving == true:
-		wait.text = "SERVING SANDWICH"
+		wait.text = "STATUS: SERVING SANDWICH"
 		
 
 
