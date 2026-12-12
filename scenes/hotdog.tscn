@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://baci82krasctq" path="res://sprites/hot dog.png" id="2_c5awu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
-size = Vector2(490, 53)
+size = Vector2(490, 50.333336)
 
 [node name="HotDog" type="RigidBody2D" unique_id=285971454 groups=["Instanced"]]
 lock_rotation = true
@@ -16,6 +16,6 @@ scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_c5awu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=558418747]
-position = Vector2(-8, 16.125)
+position = Vector2(-8, 15.125001)
 scale = Vector2(0.75, 0.75)
 shape = SubResource("RectangleShape2D_bq6y6")
