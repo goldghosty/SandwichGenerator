@@ -39,28 +39,105 @@
 [ext_resource type="PackedScene" uid="uid://di2xpvyity3gi" path="res://scenes/pesto.tscn" id="34_gwyuf"]
 [ext_resource type="ButtonGroup" uid="uid://b7wshsve3n8gy" path="res://button_group_size.tres" id="35_7ul7a"]
 [ext_resource type="PackedScene" uid="uid://s8knl0amiv4p" path="res://scenes/olive.tscn" id="37_uxuvg"]
+[ext_resource type="Texture2D" uid="uid://b7v3n5wa5qli1" path="res://sprites/spawner_4.png" id="40_eokwq"]
 [ext_resource type="FontFile" uid="uid://8en0m4d0yydh" path="res://Fonts/Good Old DOS.ttf" id="40_gvvxt"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
-size = Vector2(575, 63)
+[ext_resource type="Texture2D" uid="uid://b4mmk8uneprri" path="res://sprites/paper_new_new.png" id="40_uxuvg"]
+[ext_resource type="AudioStream" uid="uid://ba04qq1vf73ra" path="res://audio/error_sound.wav" id="43_nk5s2"]
+[ext_resource type="AudioStream" uid="uid://c745tfu2lx7m8" path="res://audio/spawn_success.wav" id="44_xgm4f"]
+[ext_resource type="AudioStream" uid="uid://xrxiwkwi6hxk" path="res://audio/Order Up.mp3" id="45_gvvxt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdbb3"]
-bg_color = Color(0.54901963, 0.2, 0, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
 border_color = Color(0.3137255, 0, 0, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxuvg"]
-bg_color = Color(0.6, 0.11372549, 0.015686275, 1)
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_urjsn"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nstfs"]
+bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njqd0"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3b3m7"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gvvxt"]
+bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gr2jy"]
-bg_color = Color(0.9587771, 0.2918269, 0.7244837, 1)
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdukv"]
+bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b7d6"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eokwq"]
+bg_color = Color(0.6397274, 0.13242723, 0.14395677, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nk5s2"]
+bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgm4f"]
+bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
+size = Vector2(810, 63)
 
 [node name="MainLevel" type="Node2D" unique_id=1155052543]
 script = ExtResource("1_bw3m6")
@@ -79,179 +156,246 @@ button_group_size = ExtResource("35_7ul7a")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2071693462]
 anchor_mode = 0
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=362076607]
-position = Vector2(320, 192)
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2005480012]
-offset_left = 591.0
-offset_top = 16.0
-offset_right = 1245.0
-offset_bottom = 527.0
-color = Color(0.03529412, 0.043137256, 0, 1)
-
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=1400268975]
-offset_left = 889.0
-offset_top = 95.0
-offset_right = 1225.0
-offset_bottom = 495.0
-color = Color(0.9497091, 0.53016615, 0.57350725, 1)
-
-[node name="Platform" type="AnimatableBody2D" parent="." unique_id=353227515]
-position = Vector2(0, 320)
-
-[node name="ColorRect" type="ColorRect" parent="Platform" unique_id=1555114824]
-offset_top = 315.0
-offset_right = 562.0
-offset_bottom = 377.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=756967150]
-position = Vector2(277.5, 346.5)
-shape = SubResource("RectangleShape2D_6614m")
-
-[node name="Button" type="Button" parent="." unique_id=1316146889]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 614.0
-offset_top = 290.0
-offset_right = 832.0
-offset_bottom = 328.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_hdbb3")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_uxuvg")
-text = "MAKE SANDWICH
-"
-
-[node name="BaseList" type="Label" parent="." unique_id=1502187275]
-offset_left = 900.0
-offset_top = 101.0
-offset_right = 1062.0
-offset_bottom = 131.0
-theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_font_sizes/font_size = 18
-
-[node name="ExtrasList" type="Label" parent="." unique_id=446843707]
-offset_left = 903.0
-offset_top = 141.0
-offset_right = 1204.0
-offset_bottom = 479.0
-theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_font_sizes/font_size = 18
-
 [node name="IngredientTimer" type="Timer" parent="." unique_id=1713385279]
 wait_time = 0.746
 one_shot = true
 
-[node name="Marker2D2" type="Marker2D" parent="." unique_id=998528471]
-position = Vector2(225, 634)
+[node name="Background" type="ColorRect" parent="." unique_id=1445927969]
+offset_left = -63.0
+offset_top = -23.0
+offset_right = 1312.0
+offset_bottom = 760.0
+color = Color(0.22971123, 0.64048463, 0.62431246, 1)
 
-[node name="Wait" type="Label" parent="." unique_id=1044657426]
-offset_left = 612.0
-offset_top = 28.0
-offset_right = 1225.0
-offset_bottom = 77.0
-theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_font_sizes/font_size = 20
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="SpawnerInterface" type="Sprite2D" parent="." unique_id=315683872]
+position = Vector2(930, 379)
+texture = ExtResource("40_eokwq")
 
-[node name="Serve" type="Button" parent="." unique_id=791029023]
-offset_left = 618.0
-offset_top = 345.0
-offset_right = 830.0
-offset_bottom = 376.0
+[node name="SpawnerScreen" type="ColorRect" parent="." unique_id=1636585698]
+offset_left = 647.0
+offset_top = 146.0
+offset_right = 1215.0
+offset_bottom = 606.0
+color = Color(0.0695109, 0.036548086, 0.025143316, 1)
+
+[node name="Button" type="Button" parent="." unique_id=1316146889]
+custom_minimum_size = Vector2(200, 30)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 680.0
+offset_top = 350.0
+offset_right = 890.0
+offset_bottom = 386.0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
 theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_font_sizes/font_size = 18
-text = "SERVE SANDWICH"
-
-[node name="Control" type="Control" parent="." unique_id=1412056339]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Dietary" type="GridContainer" parent="Control" unique_id=578968125]
-layout_mode = 0
-offset_left = 617.0
-offset_top = 133.0
-offset_right = 941.0
-offset_bottom = 173.0
-columns = 3
-
-[node name="NoRestrictions" type="Button" parent="Control/Dietary" unique_id=358806959]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
-toggle_mode = true
-button_group = ExtResource("33_3iae7")
-text = "None"
-
-[node name="Vegetarian" type="Button" parent="Control/Dietary" unique_id=1928601105]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
-toggle_mode = true
-button_group = ExtResource("33_3iae7")
-text = "Vegetarian"
-
-[node name="Vegan" type="Button" parent="Control/Dietary" unique_id=1812033878]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
-toggle_mode = true
-button_group = ExtResource("33_3iae7")
-text = "Vegan
+theme_override_styles/normal = SubResource("StyleBoxFlat_hdbb3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uxuvg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_urjsn")
+text = "MAKE SANDWICH
 "
 
-[node name="Size" type="GridContainer" parent="Control" unique_id=907323498]
-layout_mode = 0
-offset_left = 615.0
-offset_top = 208.0
-offset_right = 939.0
-offset_bottom = 248.0
+[node name="BaseList" type="Label" parent="." unique_id=1502187275]
+offset_left = 967.0
+offset_top = 181.0
+offset_right = 1129.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_font_sizes/font_size = 16
+
+[node name="ExtrasList" type="Label" parent="." unique_id=446843707]
+offset_left = 967.0
+offset_top = 248.0
+offset_right = 1205.0
+offset_bottom = 589.0
+theme_override_colors/font_color = Color(0.96896154, 0.8982038, 0.80416507, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_font_sizes/font_size = 16
+
+[node name="Wait" type="Label" parent="." unique_id=1044657426]
+offset_left = 668.0
+offset_top = 467.0
+offset_right = 917.0
+offset_bottom = 513.0
+theme_override_colors/font_color = Color(0, 0.60784316, 0, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+
+[node name="Error" type="Label" parent="." unique_id=324938017]
+offset_left = 668.0
+offset_top = 521.0
+offset_right = 917.0
+offset_bottom = 567.0
+theme_override_colors/font_color = Color(0.96862745, 0.03529412, 0, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_font_sizes/font_size = 20
+text = "YOU MUST MAKE YOUR SELECTIONS"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Serve" type="Button" parent="." unique_id=791029023]
+custom_minimum_size = Vector2(200, 30)
+offset_left = 680.0
+offset_top = 410.0
+offset_right = 890.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_nstfs")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_njqd0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3b3m7")
+text = "SERVE SANDWICH"
+
+[node name="Sandwichsize" type="Label" parent="." unique_id=1702723662]
+offset_left = 665.0
+offset_top = 251.0
+offset_right = 897.0
+offset_bottom = 286.0
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_font_sizes/font_size = 18
+text = "CHOOSE STYLE"
+
+[node name="Size" type="GridContainer" parent="." unique_id=907323498]
+offset_left = 664.0
+offset_top = 274.0
+offset_right = 940.0
+offset_bottom = 324.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 columns = 3
 
-[node name="Dagwood" type="Button" parent="Control/Size" unique_id=329524109]
+[node name="Dagwood" type="Button" parent="Size" unique_id=329524109]
+custom_minimum_size = Vector2(90, 30)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
 theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_styles/normal = SubResource("StyleBoxFlat_gvvxt")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
 toggle_mode = true
 button_group = ExtResource("35_7ul7a")
 text = "Dagwood
 "
 
-[node name="Small" type="Button" parent="Control/Size" unique_id=1595778539]
+[node name="Small" type="Button" parent="Size" unique_id=1595778539]
+custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
 theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qdukv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8b7d6")
 toggle_mode = true
 button_group = ExtResource("35_7ul7a")
-text = "Traditional"
+text = "Regular"
 
 [node name="DietaryRestrictions" type="Label" parent="." unique_id=1783333395]
-offset_left = 617.0
-offset_top = 106.0
-offset_right = 872.0
-offset_bottom = 129.0
+offset_left = 664.0
+offset_top = 181.0
+offset_right = 919.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
 theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_font_sizes/font_size = 18
 text = "CHOOSE RESTRICTIONS"
 
-[node name="Sandwichsize" type="Label" parent="." unique_id=1702723662]
-offset_left = 618.0
-offset_top = 182.0
-offset_right = 850.0
-offset_bottom = 217.0
+[node name="Dietary" type="GridContainer" parent="." unique_id=578968125]
+offset_left = 664.0
+offset_top = 206.0
+offset_right = 940.0
+offset_bottom = 244.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 3
+
+[node name="NoRestrictions" type="Button" parent="Dietary" unique_id=358806959]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
 theme_override_fonts/font = ExtResource("40_gvvxt")
-theme_override_font_sizes/font_size = 18
-text = "CHOOSE STYLE"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_eokwq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+toggle_mode = true
+button_group = ExtResource("33_3iae7")
+text = "None"
+
+[node name="Vegetarian" type="Button" parent="Dietary" unique_id=1928601105]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_styles/normal = SubResource("StyleBoxFlat_nk5s2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+toggle_mode = true
+button_group = ExtResource("33_3iae7")
+text = "Vegetarian"
+
+[node name="Vegan" type="Button" parent="Dietary" unique_id=1812033878]
+custom_minimum_size = Vector2(70, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_focus_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.8039216, 1)
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_styles/normal = SubResource("StyleBoxFlat_xgm4f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+toggle_mode = true
+button_group = ExtResource("33_3iae7")
+text = "Vegan
+"
+
+[node name="Platform" type="AnimatableBody2D" parent="." unique_id=353227515]
+position = Vector2(0, 308)
+
+[node name="ColorRect" type="Sprite2D" parent="Platform" unique_id=1904074887]
+position = Vector2(320, 312)
+texture = ExtResource("40_uxuvg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=756967150]
+position = Vector2(329, 353)
+shape = SubResource("RectangleShape2D_6614m")
+
+[node name="ErrorSound" type="AudioStreamPlayer" parent="." unique_id=188304885]
+stream = ExtResource("43_nk5s2")
+
+[node name="SandwichSuccess" type="AudioStreamPlayer" parent="." unique_id=1834830462]
+stream = ExtResource("44_xgm4f")
+
+[node name="OrderUp" type="AudioStreamPlayer" parent="." unique_id=428213924]
+stream = ExtResource("45_gvvxt")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Serve" to="." method="_on_serve_pressed"]
-[connection signal="toggled" from="Control/Dietary/NoRestrictions" to="." method="_on_no_restrictions_toggled"]
-[connection signal="toggled" from="Control/Dietary/Vegetarian" to="." method="_on_vegetarian_toggled"]
-[connection signal="toggled" from="Control/Dietary/Vegan" to="." method="_on_vegan_toggled"]
-[connection signal="toggled" from="Control/Size/Dagwood" to="." method="_on_dagwood_toggled"]
-[connection signal="toggled" from="Control/Size/Small" to="." method="_on_small_toggled"]
+[connection signal="toggled" from="Size/Dagwood" to="." method="_on_dagwood_toggled"]
+[connection signal="toggled" from="Size/Small" to="." method="_on_small_toggled"]
+[connection signal="toggled" from="Dietary/NoRestrictions" to="." method="_on_no_restrictions_toggled"]
+[connection signal="toggled" from="Dietary/Vegetarian" to="." method="_on_vegetarian_toggled"]
+[connection signal="toggled" from="Dietary/Vegan" to="." method="_on_vegan_toggled"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://xrxiwkwi6hxk"
+path="res://.godot/imported/Order Up.mp3-82155d2f7268e55c3d2e9b2804be660a.mp3str"
+
+[deps]
+
+source_file="res://audio/Order Up.mp3"
+dest_files=["res://.godot/imported/Order Up.mp3-82155d2f7268e55c3d2e9b2804be660a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

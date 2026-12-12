@@ -2,7 +2,8 @@ extends Node
 
 var base_bread: String = ""
 var base_green: String = ""
-
+var sandwich_type: String = ""
+var sandwich_size: String = ""
 var toppings_list : Array[String] = []
 var sandwich_y_position: float = 300
 var sandwich_active = false
