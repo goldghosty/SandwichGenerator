@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chr28todkr38"]
 
-[ext_resource type="Script" uid="uid://x6nbd1mf3j65" path="res://scenes/bacon.gd" id="1_0im07"]
+[ext_resource type="Script" uid="uid://x6nbd1mf3j65" path="res://scripts/bacon.gd" id="1_0im07"]
 [ext_resource type="Texture2D" uid="uid://mifjexg1pxxa" path="res://sprites/bacon.png" id="2_0im07"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

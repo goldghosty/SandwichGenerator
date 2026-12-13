@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1xhmybqmqlxe"]
 
-[ext_resource type="Script" uid="uid://de2ynkdhrkscs" path="res://scenes/coleslaw.gd" id="1_80m3b"]
+[ext_resource type="Script" uid="uid://de2ynkdhrkscs" path="res://scripts/coleslaw.gd" id="1_80m3b"]
 [ext_resource type="Texture2D" uid="uid://bwuaatph14etx" path="res://sprites/coleslaw.png" id="2_80m3b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

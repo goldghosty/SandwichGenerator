@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://db351gyrgi8e2"]
 
-[ext_resource type="Script" uid="uid://mn5k5ynmgplp" path="res://scenes/mozzarella.gd" id="1_x3e6q"]
+[ext_resource type="Script" uid="uid://mn5k5ynmgplp" path="res://scripts/mozzarella.gd" id="1_x3e6q"]
 [ext_resource type="Texture2D" uid="uid://bsmcelx36qcj" path="res://sprites/mozzarella.png" id="2_x3e6q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

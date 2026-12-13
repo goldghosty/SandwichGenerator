@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qcjk25l1bump"]
 
-[ext_resource type="Script" uid="uid://dx2l1ycpvekg1" path="res://scenes/jalapenos.gd" id="1_fvqn8"]
+[ext_resource type="Script" uid="uid://dx2l1ycpvekg1" path="res://scripts/jalapenos.gd" id="1_fvqn8"]
 [ext_resource type="Texture2D" uid="uid://bku7ljfbtu83q" path="res://sprites/jalapeno.png" id="2_yoc88"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

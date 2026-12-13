@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c52g60ceqbls8"]
 
-[ext_resource type="Script" uid="uid://0d76x4mk8bc8" path="res://scenes/hummus.gd" id="1_k5nqu"]
+[ext_resource type="Script" uid="uid://0d76x4mk8bc8" path="res://scripts/hummus.gd" id="1_k5nqu"]
 [ext_resource type="Texture2D" uid="uid://kj8i0so1dc4n" path="res://sprites/hummus.png" id="2_k5nqu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]

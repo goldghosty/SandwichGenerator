@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://di2xpvyity3gi"]
 
-[ext_resource type="Script" uid="uid://bj1kige2o6tpt" path="res://scenes/pesto.gd" id="1_jw3wi"]
+[ext_resource type="Script" uid="uid://bj1kige2o6tpt" path="res://scripts/pesto.gd" id="1_jw3wi"]
 [ext_resource type="Texture2D" uid="uid://bvmfmf7g6ra11" path="res://sprites/pesto.png" id="2_jw3wi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq6y6"]
