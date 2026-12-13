@@ -2,8 +2,8 @@ extends Node2D
 @onready var base_list: Label = $BaseList
 @onready var platform: AnimatableBody2D = $Platform
 @onready var serve: Button = $Serve
-@onready var vegetarian: Button = $Vegetarian
-@onready var vegan: Button = $Vegan
+@onready var vegetarian: Button = $Dietary/Vegetarian
+@onready var vegan: Button = $Dietary/Vegan
 @onready var button: Button = $Button
 @onready var no_restrictions: Button = $Dietary/NoRestrictions
 @onready var dagwood: Button = $Size/Dagwood
@@ -12,6 +12,8 @@ extends Node2D
 @onready var error_sound: AudioStreamPlayer = $ErrorSound
 @onready var sandwich_success: AudioStreamPlayer = $SandwichSuccess
 @onready var order_up: AudioStreamPlayer = $OrderUp
+@onready var start_screen: ColorRect = $StartScreen
+@onready var turn_on: AudioStreamPlayer = $TurnOn
 
 
 @onready var extras_list: Label = $ExtrasList
@@ -544,10 +546,10 @@ func _on_serve_pressed() -> void:
 		await tween_remove.finished
 		get_tree().call_group("Instanced", "queue_free")
 		Global.toppings_list.clear()
-		Global.sandwich_type = ""
-		Global.sandwich_size = ""
 		Global.sandwich_active = false
 		Global.sandwich_exists = false
+		Global.sandwich_type = ""
+		Global.sandwich_size = ""
 		var tween_return = create_tween()
 		tween_return.tween_property(platform, "position:x",0, 3.0)
 		await tween_return.finished
@@ -560,7 +562,7 @@ func _on_vegetarian_toggled(toggled_on: bool) -> void:
 		Global.sandwich_type = "Vegetarian"
 	else:
 		Global.make_vegetarian = false
-		Global.sandwich_type = ""
+		
 
 
 func _on_vegan_toggled(toggled_on: bool) -> void:
@@ -569,7 +571,7 @@ func _on_vegan_toggled(toggled_on: bool) -> void:
 		Global.sandwich_type = "Vegan"
 	else:
 		Global.make_vegan = false
-		Global.sandwich_type = ""
+		
 
 func untoggle_buttons()-> void:
 	if not button_group:
@@ -587,7 +589,7 @@ func _on_no_restrictions_toggled(toggled_on: bool) -> void:
 		Global.sandwich_type = "Anything"
 	else:
 		Global.make_no_restrictions = false
-		Global.sandwich_type = ""
+		
 
 
 func _on_dagwood_toggled(toggled_on: bool) -> void:
@@ -596,7 +598,7 @@ func _on_dagwood_toggled(toggled_on: bool) -> void:
 		Global.sandwich_size = "Dagwood"
 	else:
 		Global.make_dagwood = false
-		Global.sandwich_size = ""
+		
 
 
 func _on_small_toggled(toggled_on: bool) -> void:
@@ -605,4 +607,9 @@ func _on_small_toggled(toggled_on: bool) -> void:
 		Global.sandwich_size = "Regular"
 	else:
 		Global.make_small = false
-		Global.sandwich_size = ""
+		
+
+
+func _on_begin_pressed() -> void:
+	start_screen.queue_free()
+	turn_on.play()

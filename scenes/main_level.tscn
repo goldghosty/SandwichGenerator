@@ -45,6 +45,7 @@
 [ext_resource type="AudioStream" uid="uid://ba04qq1vf73ra" path="res://audio/error_sound.wav" id="43_nk5s2"]
 [ext_resource type="AudioStream" uid="uid://c745tfu2lx7m8" path="res://audio/spawn_success.wav" id="44_xgm4f"]
 [ext_resource type="AudioStream" uid="uid://xrxiwkwi6hxk" path="res://audio/Order Up.mp3" id="45_gvvxt"]
+[ext_resource type="AudioStream" uid="uid://bb6k32kk3nh1q" path="res://audio/turn_on.wav" id="46_qdukv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdbb3"]
 bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
@@ -136,6 +137,16 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hj1cc"]
+bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6l5nr"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
 size = Vector2(810, 63)
 
@@ -223,7 +234,7 @@ offset_left = 668.0
 offset_top = 467.0
 offset_right = 917.0
 offset_bottom = 513.0
-theme_override_colors/font_color = Color(0, 0.60784316, 0, 1)
+theme_override_colors/font_color = Color(0, 0.7411765, 0, 1)
 theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_font_sizes/font_size = 20
 vertical_alignment = 1
@@ -372,6 +383,25 @@ button_group = ExtResource("33_3iae7")
 text = "Vegan
 "
 
+[node name="StartScreen" type="ColorRect" parent="." unique_id=1835665097]
+offset_left = 647.0
+offset_top = 146.0
+offset_right = 1215.0
+offset_bottom = 606.0
+color = Color(0.0695109, 0.036548086, 0.025143316, 1)
+
+[node name="Begin" type="Button" parent="StartScreen" unique_id=831343659]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 190.0
+offset_right = 449.0
+offset_bottom = 253.0
+theme_override_fonts/font = ExtResource("40_gvvxt")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_hj1cc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_6l5nr")
+text = "BEGIN SPAWNING"
+
 [node name="Platform" type="AnimatableBody2D" parent="." unique_id=353227515]
 position = Vector2(0, 308)
 
@@ -392,6 +422,9 @@ stream = ExtResource("44_xgm4f")
 [node name="OrderUp" type="AudioStreamPlayer" parent="." unique_id=428213924]
 stream = ExtResource("45_gvvxt")
 
+[node name="TurnOn" type="AudioStreamPlayer" parent="." unique_id=1978302302]
+stream = ExtResource("46_qdukv")
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Serve" to="." method="_on_serve_pressed"]
 [connection signal="toggled" from="Size/Dagwood" to="." method="_on_dagwood_toggled"]
@@ -399,3 +432,4 @@ stream = ExtResource("45_gvvxt")
 [connection signal="toggled" from="Dietary/NoRestrictions" to="." method="_on_no_restrictions_toggled"]
 [connection signal="toggled" from="Dietary/Vegetarian" to="." method="_on_vegetarian_toggled"]
 [connection signal="toggled" from="Dietary/Vegan" to="." method="_on_vegan_toggled"]
+[connection signal="pressed" from="StartScreen/Begin" to="." method="_on_begin_pressed"]
