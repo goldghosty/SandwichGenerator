@@ -97,6 +97,13 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gr2jy"]
+bg_color = Color(0.95686275, 0.43529412, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24g5d"]
 bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
@@ -116,8 +123,22 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ivnhj"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eokwq"]
 bg_color = Color(0.6397274, 0.13242723, 0.14395677, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_koxlt"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -130,8 +151,22 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1qoo"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgm4f"]
 bg_color = Color(0.6392157, 0.13333334, 0.14509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kl6rs"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -146,6 +181,13 @@ corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6l5nr"]
 bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gsutn"]
+bg_color = Color(0.95686275, 0.4392157, 0.7254902, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6614m"]
 size = Vector2(810, 63)
@@ -299,6 +341,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.
 theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_styles/normal = SubResource("StyleBoxFlat_gvvxt")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_24g5d")
 toggle_mode = true
 button_group = ExtResource("35_7ul7a")
 text = "Dagwood
@@ -315,6 +358,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.
 theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_styles/normal = SubResource("StyleBoxFlat_qdukv")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8b7d6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ivnhj")
 toggle_mode = true
 button_group = ExtResource("35_7ul7a")
 text = "Regular"
@@ -350,6 +394,7 @@ theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_eokwq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_koxlt")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
 text = "None"
@@ -364,6 +409,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.
 theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_styles/normal = SubResource("StyleBoxFlat_nk5s2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q1qoo")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
 text = "Vegetarian"
@@ -378,6 +424,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.96862745, 0.8980392, 0.
 theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_styles/normal = SubResource("StyleBoxFlat_xgm4f")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gr2jy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kl6rs")
 toggle_mode = true
 button_group = ExtResource("33_3iae7")
 text = "Vegan
@@ -400,6 +447,7 @@ theme_override_fonts/font = ExtResource("40_gvvxt")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_hj1cc")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_6l5nr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gsutn")
 text = "BEGIN SPAWNING"
 
 [node name="Platform" type="AnimatableBody2D" parent="." unique_id=353227515]
